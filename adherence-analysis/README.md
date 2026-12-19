@@ -1,5 +1,9 @@
 # Contact-center schedule adherence
 
+## About this data
+
+The intervals are synthetic. They are modelled on the adherence reporting I build and maintain at work — scheduled versus actual status, paid and unpaid time, shrinkage and occupancy — with no employer data used or reproduced. It is here so the model and the measures can be read and tested without exposing a real operation.
+
 Which teams, agents and half-hour intervals have the largest gaps between planned coverage and actual activity?
 
 ## Findings from the generated scenario
@@ -8,13 +12,23 @@ Which teams, agents and half-hour intervals have the largest gaps between planne
 - Overall adherence was 86.1%, against a 90% target. Conformance was 89.5%.
 - 13:00 was the lowest-performing interval at 76.5%. Paid minutes reconcile to productive, idle and shrinkage minutes.
 
+## Recommendation
+
+The workforce management lead should review Summit’s 13:00 interval first. Its adherence was 72.7% in the simulation. Ask the team supervisor to check break and coaching overlaps, then pilot moving one flexible activity away from 13:00 and compare adherence and phone coverage the following week.
+
 ![Daily adherence snapshot](screenshots/snapshot-1.png)
 
-[Portfolio PDF](docs/adherence-snapshot.pdf) · [Time-of-day snapshot](screenshots/snapshot-2.png) · [Generated data](data/README.md)
+*Daily coverage measures and team adherence against the 90% target. All dates, teams and agents are included.*
 
-## Model and definitions
+![Time-of-day snapshot](screenshots/snapshot-2.png)
 
-The fact has one row per agent, date and 30-minute interval. Four single-direction dimensions provide agent/team, calendar, time and actual status. Scheduled and actual statuses remain available at interval grain.
+*The five lowest-adherence half-hours over the complete five-week simulation, with all teams included.*
+
+[Portfolio PDF](docs/adherence-snapshot.pdf) · [Generated data](data/README.md)
+
+## Assumptions
+
+The generated period runs from 5 October through 8 November 2026. The fact contains one row per agent, date and scheduled 30-minute interval. Unscheduled intervals and employers’ operational records are excluded. Four single-direction dimensions provide agent/team, calendar, time and actual status. Scheduled and actual statuses remain available at interval grain.
 
 | Measure | Calculation |
 |---|---|
@@ -28,11 +42,20 @@ An interval gets full adherence credit when both tests pass. Ready-idle is compa
 
 The **Team Lead** role uses `USERPRINCIPALNAME()` to match a UPN in the agent dimension. In Desktop **View as**, select the role and test an example user such as `harbor.lead@example.com`. That user should see only Harbor, and an unmapped UPN should see no agents.
 
+| Page | Decision it supports |
+|---|---|
+| Daily | Identify the teams and agents whose scheduled coverage needs review for a date or shift. |
+| Time of day | Choose recurring weekday and interval gaps for a scheduling pilot. |
+
 ## Open and refresh
 
+If the refresh reports that it cannot find the files, set the DataFolder parameter to the absolute path of this project's `data` folder.
+
 1. Keep the `.Report`, `.SemanticModel` and `data` folders alongside [Adherence.pbip](Adherence.pbip). Open the PBIP in current Power BI Desktop.
-2. Select **Home → Refresh** to populate the Import model. The model's **DataFolder** parameter points at the supplied local data directory. If the project is moved or extracted elsewhere, use **Home → Transform data → Edit parameters** to point it at the new absolute `data` path, then apply changes and refresh.
+2. Use **Home → Transform data → Edit parameters** to set **DataFolder**, then apply changes and select **Home → Refresh**.
 3. Select a page tab to explore the report. To create a single-file edition, open the project in Desktop and save a copy as a `.pbix`.
+
+**DataFolder** starts empty. In a relocated PBIP test, Power BI Desktop rejected the relative `data` path because the file connector requires an absolute path. The first unconfigured refresh shows a setup message.
 
 ## SQL and validation
 
@@ -45,11 +68,11 @@ psql -d portfolio_db -f sql/reconcile.sql
 
 `load.sql` creates tables in one transaction. It stops if a target table already exists. [Validation results](docs/validation.json) record independent SQLite checks of the delivered CSVs, including grain constraints and missing relationship keys. The same load and reconciliation scripts ran successfully in [an isolated PostgreSQL 18 database](docs/postgresql-check.txt). The PDF and PNG images are static snapshots derived from the reconciled extracts.
 
-## Desktop verification
+## What is verified
 
-The project refreshed and rendered in Power BI Desktop. The bundle includes the saved model cache.
+Refresh was verified on Power BI Desktop 2.161.851.0. Both report pages were reviewed in Desktop, and Node.js v24.24.0 was used for data preparation checks. The illustrative **Team Lead** role returned no rows for an unmapped Desktop session. The mapped-user case remains untested in Desktop because the simulator did not accept automated entry of the test identity. [Desktop verification evidence](docs/desktop-verification.md)
 
-Full interaction, role, performance and mobile-layout testing remains pending.
+Performance tuning and mobile layouts are out of scope for this package.
 
 ## CV line
 

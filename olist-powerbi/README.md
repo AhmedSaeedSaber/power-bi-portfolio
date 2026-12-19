@@ -8,9 +8,19 @@ Where does marketplace growth come from, how many buyers return, and how do deli
 - 3.0% of 94,989 distinct buyers placed at least two orders in the dataset.
 - 93.2% of measured deliveries arrived by the estimate. Among delivered orders with a rating, those at least eight calendar days late averaged 1.70 out of 5 versus 4.29 for orders that arrived on time or early.
 
+## Recommendation
+
+The marketplace operations lead should start with Health & Beauty, the largest category by item revenue, and use seller drillthrough to identify where late deliveries cluster. Check seller order volume, buyer state and the availability of promised dates before changing delivery promises or targeting an individual seller.
+
 ![Marketplace snapshot](screenshots/snapshot-1.png)
 
-[Portfolio PDF](docs/olist-snapshot.pdf) · [Delivery snapshot](screenshots/snapshot-2.png) · [Data source and attribution](data/README.md)
+*Marketplace totals and leading categories by item revenue across all in-scope purchase dates and states.*
+
+![Delivery snapshot](screenshots/snapshot-2.png)
+
+*Mean latest review by delay band across delivered orders with a rating and known actual and estimated delivery dates. All in-scope states and years are included.*
+
+[Portfolio PDF](docs/olist-snapshot.pdf) · [Data source and attribution](data/README.md)
 
 ## Model
 
@@ -22,19 +32,35 @@ dim_customer ─┐
 dim_date ─────┘                  └─────── dim_seller
 ```
 
-## Decisions
+## Assumptions
 
-- Revenue sums item prices before freight and excludes canceled orders. The package starts from 99,441 source orders. Order, review and customer measures cover orders with an included item.
+- The calendar spans 2016–2018 and the in-scope purchases run from 4 September 2016 through 3 September 2018. Revenue sums item prices before freight and excludes canceled orders. The package starts from 99,441 source orders. Order, review and customer measures cover orders with an included item.
+- Average order value divides item revenue by distinct in-scope orders. Repeat rate divides repeat buyers by distinct buyers in context. The overview category selector ranks by the selected Revenue, Orders or AOV metric.
 - The committed delivery date is compared at calendar-day grain. Orders without known delivery and estimate dates are excluded from the on-time denominator. Reviews use the most recent answer timestamp, with creation time and ID used for ties.
 - Retention uses Olist's repeatable customer ID. The cohort is the first in-scope item purchase month. Month 0 is the cohort denominator. Repeat rates use orders visible within context.
 - RFM is fixed to the last purchase date in the source. Recency bands use 180 and 365 days. The valuable repeat groups require at least two orders and R$150 in lifetime item revenue.
 - The three-state **South East** role is a portfolio demonstration for SP, RJ and MG. The source control values are public, unfiltered reconciliation totals.
 
+| Page | Decision it supports |
+|---|---|
+| Overview | Identify the trend and choose categories or states for a closer review. |
+| Sales and categories | Prioritize product and category performance follow-up. |
+| Delivery and satisfaction | Identify delivery-delay bands associated with poor ratings. |
+| Sellers | Choose sellers for an operational review. |
+| Customers and retention | Find retention cohorts or customer segments worth investigating. |
+| Seller orders | Trace an issue to individual seller orders via drillthrough. |
+| Data quality | Reconcile revenue and review source exclusions before acting. |
+| Category tooltip | Check category context without switching pages. |
+
 ## Open and refresh
 
+If the refresh reports that it cannot find the files, set the DataFolder parameter to the absolute path of this project's `data` folder.
+
 1. Keep the `.Report`, `.SemanticModel` and `data` folders alongside [Olist.pbip](Olist.pbip). Open the PBIP in current Power BI Desktop.
-2. Select **Home → Refresh** to populate the Import model. The model's **DataFolder** parameter points at the supplied local data directory. If the project is moved or extracted elsewhere, use **Home → Transform data → Edit parameters** to point it at the new absolute `data` path, then apply changes and refresh.
+2. Use **Home → Transform data → Edit parameters** to set **DataFolder**, then apply changes and select **Home → Refresh**.
 3. Select a page tab to explore the report. To create a single-file edition, open the project in Desktop and save a copy as a `.pbix`.
+
+**DataFolder** starts empty. In a relocated PBIP test, Power BI Desktop rejected the relative `data` path because the file connector requires an absolute path. The first unconfigured refresh shows a setup message.
 
 ## SQL and validation
 
@@ -47,11 +73,11 @@ psql -d portfolio_db -f sql/reconcile.sql
 
 `load.sql` creates tables in one transaction. It stops if a target table already exists. [Validation results](docs/validation.json) record independent SQLite checks of the delivered CSVs, including grain constraints and missing relationship keys. The same load and reconciliation scripts ran successfully in [an isolated PostgreSQL 18 database](docs/postgresql-check.txt). The PDF and PNG images are static snapshots derived from the reconciled extracts.
 
-## Desktop verification
+## What is verified
 
-The project refreshed and rendered in Power BI Desktop. The bundle includes the saved model cache.
+Refresh was verified on Power BI Desktop 2.161.851.0 and the data checks ran on Node.js v24.24.0. In Desktop, the category chart switched leaders and units correctly across Revenue, Orders and AOV. **View as** verified the three-state filter on the illustrative **South East** role. User assignment is outside this static role’s scope. [Desktop verification evidence](docs/desktop-verification.md)
 
-Full interaction, role, performance and mobile-layout testing remains pending.
+All eight pages were reviewed in Desktop, including the category tooltip and seller order drillthrough. Layout bounds and alt text were also checked in the editable report definitions. Performance tuning and mobile layouts are out of scope for this package.
 
 ## CV line
 

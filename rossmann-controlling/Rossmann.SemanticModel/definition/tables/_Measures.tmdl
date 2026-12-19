@@ -46,12 +46,20 @@ table _Measures
 		displayFolder: Time
 		lineageTag: a16e5348-3e59-4ea9-8396-4bed7c894ebb
 
-	measure 'Promo Uplift %' = VAR Promo = CALCULATE ( [Sales per Open Day], fact_store_day[Promo] = 1 ) VAR Regular = CALCULATE ( [Sales per Open Day], fact_store_day[Promo] = 0 ) RETURN IF ( NOT ISBLANK ( Promo ), DIVIDE ( Promo - Regular, Regular ) )
+	measure 'Promo Uplift %' =
+			VAR PromoDaySales = CALCULATE ( [Sales per Open Day], fact_store_day[Promo] = 1 )
+			VAR RegularDaySales = CALCULATE ( [Sales per Open Day], fact_store_day[Promo] = 0 )
+			RETURN
+			    IF ( NOT ISBLANK ( PromoDaySales ), DIVIDE ( PromoDaySales - RegularDaySales, RegularDaySales ) )
 		formatString: 0.0%
 		displayFolder: Promotions
 		lineageTag: 1ce71ff7-a572-458f-9002-521b30303496
 
-	measure 'Holiday Uplift %' = VAR Holiday = CALCULATE ( [Sales per Open Day], fact_store_day[StateHoliday] <> "0" ) VAR Normal = CALCULATE ( [Sales per Open Day], fact_store_day[StateHoliday] = "0" ) RETURN IF ( NOT ISBLANK ( Holiday ), DIVIDE ( Holiday - Normal, Normal ) )
+	measure 'State-holiday uplift %' =
+			VAR StateHolidaySales = CALCULATE ( [Sales per Open Day], fact_store_day[StateHoliday] <> "0" )
+			VAR NonHolidaySales = CALCULATE ( [Sales per Open Day], fact_store_day[StateHoliday] = "0" )
+			RETURN
+			    IF ( NOT ISBLANK ( StateHolidaySales ), DIVIDE ( StateHolidaySales - NonHolidaySales, NonHolidaySales ) )
 		formatString: 0.0%
 		displayFolder: Promotions
 		lineageTag: b442cb3f-5366-4f2e-8d8b-c1b6d4a86345

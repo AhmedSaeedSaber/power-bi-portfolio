@@ -238,7 +238,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Agent adherence and target gap'"
+                  "Value": "'Agent and team rows with adherence, conformance, scheduled minutes and the percentage-point target gap.'"
                 }
               }
             }

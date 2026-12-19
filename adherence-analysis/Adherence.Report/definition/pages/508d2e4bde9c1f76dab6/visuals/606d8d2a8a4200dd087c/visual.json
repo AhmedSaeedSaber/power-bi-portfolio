@@ -79,7 +79,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Five lowest-adherence intervals'"
+                  "Value": "'Lowest-adherence intervals'"
                 }
               }
             },
@@ -148,7 +148,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Five lowest-adherence intervals'"
+                  "Value": "'Table lists the half-hours with the smallest shares of adhered scheduled minutes.'"
                 }
               }
             }

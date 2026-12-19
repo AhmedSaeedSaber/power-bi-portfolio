@@ -167,7 +167,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open-day sales by state holiday'"
+                  "Value": "'Bars compare mean daily sales for open stores across state-holiday classes and regular days.'"
                 }
               }
             }

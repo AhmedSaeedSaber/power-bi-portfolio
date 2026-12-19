@@ -202,7 +202,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Team adherence versus target'"
+                  "Value": "'Each team has separate bars for its observed adherence and the 90% benchmark.'"
                 }
               }
             }

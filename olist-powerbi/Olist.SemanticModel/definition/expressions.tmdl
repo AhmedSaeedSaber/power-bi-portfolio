@@ -1,5 +1,9 @@
-expression DataFolder = "C:\Users\ahmed.saeed\Documents\Codex\2026-12-19\create-these-projects\outputs\olist-powerbi\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression DataFolder = "" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=false]
 	lineageTag: fb86895c-42c7-44dd-9224-eba70483e468
 
 	annotation PBI_ResultType = Text
 
+expression ResolvedDataFolder =
+		if DataFolder = null or Text.Trim(DataFolder) = "" then
+		    error Error.Record("DataFolder not configured", "Set the DataFolder parameter to the absolute path of this project's data folder, then refresh.", null)
+		else Text.Trim(DataFolder)

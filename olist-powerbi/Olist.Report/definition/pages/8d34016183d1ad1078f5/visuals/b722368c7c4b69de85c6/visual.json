@@ -173,7 +173,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average item price versus review score'"
+                  "Value": "'Scatterplot comparing average item price and mean latest review for product categories.'"
                 }
               }
             }

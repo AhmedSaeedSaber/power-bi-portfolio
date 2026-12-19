@@ -25,7 +25,7 @@ table dim_product
 		mode: import
 		source =
 				let
-				    Csv = Csv.Document(File.Contents(DataFolder & "\dim_product.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Csv = Csv.Document(File.Contents(ResolvedDataFolder & "\dim_product.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
 				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
 				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"ProductId", type text}, {"Product", type text}, {"Category", type text}}, "en-US")

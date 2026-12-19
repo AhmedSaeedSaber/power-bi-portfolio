@@ -178,7 +178,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Store comparison'"
+                  "Value": "'Store rows show rank, mean open-day sales and share of chain sales for drillthrough.'"
                 }
               }
             }

@@ -167,7 +167,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average review score by delay band'"
+                  "Value": "'Columns compare mean order ratings by delay band, with a separate group for unknown delivery timing.'"
                 }
               }
             }

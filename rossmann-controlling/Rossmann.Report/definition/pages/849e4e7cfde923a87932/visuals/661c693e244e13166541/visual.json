@@ -61,6 +61,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scope note labels comparisons as descriptive and limited to open days.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

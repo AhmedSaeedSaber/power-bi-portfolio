@@ -136,7 +136,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Variance contribution by store type'"
+                  "Value": "'Waterfall shows how each store type adds to or offsets the total euro variance.'"
                 }
               }
             }

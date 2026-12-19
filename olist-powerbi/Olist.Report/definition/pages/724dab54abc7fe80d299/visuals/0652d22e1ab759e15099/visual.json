@@ -163,7 +163,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 20 customers by lifetime item revenue'"
+                  "Value": "'Table lists the highest lifetime-value buyers alongside distinct order count and item revenue.'"
                 }
               }
             }

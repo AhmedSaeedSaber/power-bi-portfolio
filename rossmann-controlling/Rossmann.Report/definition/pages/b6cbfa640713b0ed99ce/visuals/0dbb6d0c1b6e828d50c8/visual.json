@@ -206,7 +206,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dataset and chain totals'"
+                  "Value": "'Cards identify the source and summarize chain sales, customer visits, average open-day sales and closed days.'"
                 }
               }
             }

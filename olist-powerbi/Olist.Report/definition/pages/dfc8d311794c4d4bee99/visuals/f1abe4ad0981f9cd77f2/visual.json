@@ -184,7 +184,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'On-time delivery by customer state'"
+                  "Value": "'State bars show the proportion of measured orders delivered by their promised calendar date.'"
                 }
               }
             }

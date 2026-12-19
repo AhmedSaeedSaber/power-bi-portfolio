@@ -189,7 +189,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Comparable sales versus plan'"
+                  "Value": "'Two lines compare observed sales with the growth-scenario target for complete store-months.'"
                 }
               }
             }

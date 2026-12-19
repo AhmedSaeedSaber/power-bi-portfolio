@@ -132,7 +132,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Team'"
+                  "Value": "'Dropdown restricts schedule and activity metrics to the selected contact-center teams.'"
                 }
               }
             }

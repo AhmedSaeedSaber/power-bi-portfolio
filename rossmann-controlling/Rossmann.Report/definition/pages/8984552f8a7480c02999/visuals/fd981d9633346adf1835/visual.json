@@ -20,7 +20,7 @@
                 "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
-                    "value": "ROSSMANN  /  2015 MATCHED STORE-MONTHS  /  PLAN IS 2014 ACTUAL +8%",
+                  "value": "ROSSMANN  /  2015 MATCHED STORE-MONTHS  /  2014 BASE WITH A GROWTH ASSUMPTION",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
@@ -56,6 +56,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scope note identifies comparable 2015 store-months and the 2014 historical base.'"
                 }
               }
             }

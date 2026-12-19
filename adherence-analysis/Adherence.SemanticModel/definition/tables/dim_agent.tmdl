@@ -32,7 +32,7 @@ table dim_agent
 		mode: import
 		source =
 				let
-				    Csv = Csv.Document(File.Contents(DataFolder & "\dim_agent.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Csv = Csv.Document(File.Contents(ResolvedDataFolder & "\dim_agent.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
 				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
 				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"AgentKey", Int64.Type}, {"Agent", type text}, {"Team", type text}, {"LeadUPN", type text}}, "en-US")

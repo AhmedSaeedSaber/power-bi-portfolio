@@ -167,7 +167,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Orders by delivery time'"
+                  "Value": "'Columns count distinct orders in each band of elapsed days from purchase to delivery.'"
                 }
               }
             }

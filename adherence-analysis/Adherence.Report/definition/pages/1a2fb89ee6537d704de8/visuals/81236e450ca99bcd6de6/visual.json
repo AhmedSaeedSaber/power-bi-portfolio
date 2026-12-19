@@ -132,7 +132,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Shift date'"
+                  "Value": "'Dropdown filters the adherence calculations by scheduled calendar date.'"
                 }
               }
             }

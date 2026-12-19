@@ -167,7 +167,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales per open day by weekday'"
+                  "Value": "'Weekday columns compare average sales among observed open store-days.'"
                 }
               }
             }

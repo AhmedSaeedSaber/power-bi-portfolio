@@ -1,36 +1,27 @@
-# Power BI portfolio — Ahmed Saber
+# Ahmed Saeed | Power BI portfolio
 
-Data analyst and BI specialist (Power BI, DAX, SQL, Python), currently Senior Data Analyst in a BPO operation. These three projects are the work I would show a hiring manager: each one starts from a business question, builds a proper dimensional model, and ships with the checks that let someone else verify the numbers.
+I build operational and commercial reporting that helps teams decide what to investigate and what to change. These three projects show how I prepare data, model it in Power BI, reconcile measures in PostgreSQL and turn the results into recommendations for a business owner.
 
 | Project | Business question | Stack |
 |---|---|---|
-| [Olist e-commerce](olist-powerbi/) | Where does marketplace growth come from, how many buyers come back, and how do delivery delays relate to ratings? | Power BI, DAX, Power Query, PostgreSQL, Node |
-| [Rossmann store controlling](rossmann-controlling/) | Which stores carry the chain, how do promo days differ, and which stores are furthest off plan? | Power BI, DAX, plan-versus-actual modelling |
-| [Contact-centre adherence](adherence-analysis/) | Which teams, agents and half-hour intervals have the largest gaps between planned coverage and actual activity? | Power BI, DAX, row-level security, interval modelling |
+| [Olist e-commerce](olist-powerbi/README.md) | Which categories and sellers warrant review, and how are delivery delays related to reviews and repeat purchasing? | Power BI, Power Query, DAX, Node.js, PostgreSQL |
+| [Rossmann store controlling](rossmann-controlling/README.md) | Which stores are furthest below a comparable sales plan, and how do open-day sales vary with promotions and holidays? | Power BI, Power Query, DAX, Node.js, PostgreSQL |
+| [Contact-center adherence](adherence-analysis/README.md) | Which teams and half-hour intervals need a change in scheduled coverage? | Power BI, Power Query, DAX, Node.js, PostgreSQL |
 
 ## What is in each project
 
-- An editable Power BI project (`.pbip` with the report and semantic model as source, not a binary `.pbix`).
-- Prepared data, plus the script that rebuilds it from the source.
-- PostgreSQL `load.sql` and `reconcile.sql`, with the recorded reconciliation output.
-- `docs/validation.json`: independent checks of grain, keys and totals.
-- A two-page PDF snapshot and PNG images of each report page.
-- A README that states the question, the findings, the model decisions and the CV line.
+Each project includes an editable PBIP, prepared local data and its preparation script, SQL load and reconciliation scripts, validation results, and a PDF snapshot with two PNG previews. The prepared CSVs and import caches are excluded from version control. The GitHub Actions workflow builds synthetic inputs to exercise the same SQL scripts on PostgreSQL 18.
 
-## How to open a project
+## Attribution and licence
 
-1. Keep the `.Report`, `.SemanticModel` and `data` folders alongside the `.pbip`.
-2. Open the `.pbip` in current Power BI Desktop and select **Home → Refresh**.
-3. If you move the folder, repoint the **DataFolder** parameter under **Transform data → Edit parameters**.
+- **Olist.** Brazilian E-Commerce Public Dataset by Olist, distributed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0. [Source](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) · [Licence](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+- **Rossmann.** Rossmann Store Sales competition data, Rossmann via Kaggle, 2015. The competition rules govern reuse. The local build used the original competition files from the fast.ai teaching archive. [Source](https://www.kaggle.com/competitions/rossmann-store-sales/data) · [Competition rules](https://www.kaggle.com/competitions/rossmann-store-sales/rules) · [Retrieval details](rossmann-controlling/data/README.md)
+- **Adherence.** Synthetic schedules and activity based on the shape of contact-center adherence reporting, with no employer records. [Generation details](adherence-analysis/data/README.md)
 
-The Olist data files are not committed here: they are the third-party Kaggle dataset (below) and are rebuilt with `node tools/prepare.mjs olist "<folder with the Kaggle CSVs>" data`.
+## How to open
 
-## Data and attribution
+If the refresh reports that it cannot find the files, set the DataFolder parameter to the absolute path of this project's `data` folder.
 
-- **Olist** — *Brazilian E-Commerce Public Dataset by Olist*, via Kaggle, © Olist under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The prepared extracts are shared under the same licence.
-- **Rossmann** — the official *Rossmann Store Sales* dataset, via Kaggle, used under its competition rules for non-commercial portfolio work.
-- **Contact-centre adherence** — synthetic. The intervals are modelled on the adherence reporting I build and maintain at work, with no employer data used or reproduced.
-
-## Notes on the models
-
-All three use a star schema with a marked date table, measures held in a dedicated `_Measures` table, and single-direction relationships. Two of them demonstrate row-level security. The reconciliation scripts are the same checks I would run before signing off a report: totals, grain, missing keys and denominator counts.
+1. Prepare the local CSVs using the selected project’s data README. Keep the `.Report`, `.SemanticModel` and `data` folders beside the PBIP and open it in Power BI Desktop.
+2. Use **Home → Transform data → Edit parameters** to set **DataFolder** to that project’s absolute `data` path. Apply the change and select **Home → Refresh**. The parameter starts empty because the Power BI file connector requires an absolute path.
+3. Select a page tab to explore the report. Use **Save as** in Desktop if you need a single-file `.pbix` copy.

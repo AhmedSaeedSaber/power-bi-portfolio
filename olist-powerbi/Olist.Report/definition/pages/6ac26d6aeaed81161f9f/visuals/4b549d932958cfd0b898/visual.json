@@ -115,7 +115,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 10 categories by revenue'"
+                  "Value": "'Top 10 category ranks by selected metric'"
                 }
               }
             },
@@ -184,7 +184,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 10 categories by revenue'"
+                  "Value": "'Bars show the highest-ranked categories for the selected metric and current purchase-year filter.'"
                 }
               }
             }

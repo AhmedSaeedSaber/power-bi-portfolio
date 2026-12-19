@@ -132,7 +132,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Purchase year'"
+                  "Value": "'Dropdown filters the report to purchases in one or more calendar years.'"
                 }
               }
             }

@@ -163,7 +163,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'20 largest absolute variances'"
+                  "Value": "'List of stores ranked by the magnitude of the gap, with signed variance and absolute values.'"
                 }
               }
             }

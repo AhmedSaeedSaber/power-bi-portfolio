@@ -61,6 +61,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scope note identifies synthetic records and the 90% adherence benchmark.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

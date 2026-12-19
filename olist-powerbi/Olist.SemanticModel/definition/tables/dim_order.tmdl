@@ -142,7 +142,7 @@ table dim_order
 		mode: import
 		source =
 				let
-				    Csv = Csv.Document(File.Contents(DataFolder & "\dim_order.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Csv = Csv.Document(File.Contents(ResolvedDataFolder & "\dim_order.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
 				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
 				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"OrderId", type text}, {"CustomerKey", type text}, {"Customer", type text}, {"OrderDate", type date}, {"ApprovedDate", type date}, {"CarrierDate", type date}, {"DeliveredDate", type date}, {"EstimatedDate", type date}, {"Status", type text}, {"DeliveryDays", Int64.Type}, {"DeliveryBand", type text}, {"DeliveryBandSort", Int64.Type}, {"DelayDays", Int64.Type}, {"DelayBand", type text}, {"DelayBandSort", Int64.Type}, {"IsLate", type logical}, {"ReviewScore", Int64.Type}, {"CohortMonth", type text}, {"MonthsSinceFirst", Int64.Type}}, "en-US")

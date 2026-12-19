@@ -123,7 +123,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 20 products'"
+                  "Value": "'Top 20 product ranks within each category'"
                 }
               }
             },
@@ -192,7 +192,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 20 products'"
+                  "Value": "'Table gives each product’s rank within its category, item revenue and share of total revenue.'"
                 }
               }
             }

@@ -71,7 +71,7 @@ table fact_store_day
 		mode: import
 		source =
 				let
-				    Csv = Csv.Document(File.Contents(DataFolder & "\fact_store_day.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Csv = Csv.Document(File.Contents(ResolvedDataFolder & "\fact_store_day.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
 				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
 				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"Store", Int64.Type}, {"Date", type date}, {"Sales", Int64.Type}, {"Customers", Int64.Type}, {"Open", Int64.Type}, {"Promo", Int64.Type}, {"PromoDay", type text}, {"StateHoliday", type text}, {"Holiday", type text}, {"SchoolHoliday", type text}}, "en-US")

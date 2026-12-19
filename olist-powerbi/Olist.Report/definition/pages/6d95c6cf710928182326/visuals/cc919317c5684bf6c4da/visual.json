@@ -178,7 +178,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Category at a glance'"
+                  "Value": "'Three cards give item revenue, distinct orders and mean review for the hovered category.'"
                 }
               }
             }

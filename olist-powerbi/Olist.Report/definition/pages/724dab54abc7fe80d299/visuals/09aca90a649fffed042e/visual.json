@@ -156,7 +156,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cohort retention by months since first purchase'"
+                  "Value": "'Matrix shows the share of each first-purchase cohort active at each subsequent month offset.'"
                 }
               }
             }

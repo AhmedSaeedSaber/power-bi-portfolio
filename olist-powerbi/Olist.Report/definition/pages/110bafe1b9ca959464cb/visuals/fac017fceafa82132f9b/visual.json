@@ -61,6 +61,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Page heading marks a drillthrough to individual order outcomes.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

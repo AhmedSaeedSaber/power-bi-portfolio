@@ -48,6 +48,21 @@
         }
       }
     },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -131,7 +146,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source and import audit'"
+                  "Value": "'Table lists source row counts, exclusions, unmatched delivery dates and the revenue control.'"
                 }
               }
             }

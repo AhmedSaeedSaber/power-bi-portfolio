@@ -61,6 +61,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scope note identifies the Olist marketplace and BRL as the report currency.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

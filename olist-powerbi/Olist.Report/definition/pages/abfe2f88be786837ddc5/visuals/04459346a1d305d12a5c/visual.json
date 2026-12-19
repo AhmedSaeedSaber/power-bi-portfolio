@@ -238,7 +238,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Seller performance'"
+                  "Value": "'Seller comparison table includes state, item revenue, distinct orders, late share and average review.'"
                 }
               }
             }

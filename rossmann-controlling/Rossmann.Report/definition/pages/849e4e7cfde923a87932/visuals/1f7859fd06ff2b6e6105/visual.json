@@ -168,7 +168,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open-day sales and school holidays'"
+                  "Value": "'Bars compare mean daily sales for open stores with and without a school holiday.'"
                 }
               }
             }

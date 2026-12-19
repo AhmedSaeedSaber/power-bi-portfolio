@@ -154,7 +154,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Category revenue by purchase month'"
+                  "Value": "'Cross-tab with product categories on rows, calendar months on columns and item revenue in each cell.'"
                 }
               }
             }

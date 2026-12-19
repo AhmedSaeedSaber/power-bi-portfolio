@@ -34,7 +34,7 @@ table dim_interval
 		mode: import
 		source =
 				let
-				    Csv = Csv.Document(File.Contents(DataFolder & "\dim_interval.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Csv = Csv.Document(File.Contents(ResolvedDataFolder & "\dim_interval.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
 				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
 				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"IntervalKey", Int64.Type}, {"Interval", type text}, {"Hour", type text}, {"HourSort", Int64.Type}}, "en-US")

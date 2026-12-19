@@ -184,7 +184,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue by customer state'"
+                  "Value": "'Bars distribute item revenue by buyer state rather than seller location.'"
                 }
               }
             }

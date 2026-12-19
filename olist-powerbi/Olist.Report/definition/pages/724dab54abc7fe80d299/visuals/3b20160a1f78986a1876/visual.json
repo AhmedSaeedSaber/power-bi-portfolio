@@ -185,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Buyers by RFM segment'"
+                  "Value": "'Bars count buyers grouped by purchase recency, frequency and monetary value.'"
                 }
               }
             }

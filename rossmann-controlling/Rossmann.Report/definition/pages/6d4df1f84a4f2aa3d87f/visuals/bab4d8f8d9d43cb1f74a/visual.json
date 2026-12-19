@@ -173,7 +173,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customers versus sales per store'"
+                  "Value": "'Each point is a store positioned by its total recorded visits and sales.'"
                 }
               }
             }

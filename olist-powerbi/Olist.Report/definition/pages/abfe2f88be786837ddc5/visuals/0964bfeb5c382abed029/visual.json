@@ -61,6 +61,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Navigation note explains that right-clicking a seller opens order drillthrough.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

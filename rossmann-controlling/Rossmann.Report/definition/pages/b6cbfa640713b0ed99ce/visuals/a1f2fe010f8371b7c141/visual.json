@@ -198,7 +198,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bottom 10 stores'"
+                  "Value": "'Horizontal bars identify the lowest-selling stores in the current selection.'"
                 }
               }
             }

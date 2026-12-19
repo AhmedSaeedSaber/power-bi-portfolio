@@ -221,7 +221,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Daily sales, promotional sales and seven-day average'"
+                  "Value": "'Daily turnover and promotional-day sales appear alongside a trailing seven-day average for the selected store.'"
                 }
               }
             }

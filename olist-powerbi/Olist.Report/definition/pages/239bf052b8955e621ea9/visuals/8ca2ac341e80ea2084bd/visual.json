@@ -61,6 +61,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Page heading introduces the import-control checks.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

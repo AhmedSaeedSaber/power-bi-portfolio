@@ -61,6 +61,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Method note lists the revenue, order and review inclusion rules used in the audit.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

@@ -132,7 +132,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Category chart metric'"
+                  "Value": "'Dropdown switches the category chart between item revenue, distinct orders and average order value.'"
                 }
               }
             }

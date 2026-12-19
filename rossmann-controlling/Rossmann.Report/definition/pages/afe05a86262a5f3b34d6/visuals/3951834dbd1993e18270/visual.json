@@ -175,7 +175,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recurring promotion schedule'"
+                  "Value": "'Store record lists ongoing promotion participation, its starting year and week, and recurring months.'"
                 }
               }
             }

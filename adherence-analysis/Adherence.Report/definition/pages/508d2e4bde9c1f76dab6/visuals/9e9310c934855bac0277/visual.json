@@ -188,7 +188,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Weekday × hour adherence'"
+                  "Value": "'Heatmap contrasts adhered shares by weekday and hour using a 90% color threshold.'"
                 }
               }
             }

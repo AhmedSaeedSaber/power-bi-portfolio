@@ -61,6 +61,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scope note explains that repeat purchases use a stable buyer identifier.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

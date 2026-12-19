@@ -168,7 +168,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Observed promo uplift by store type'"
+                  "Value": "'Bars show the difference from regular open-day sales for promotional open days within each store type.'"
                 }
               }
             }

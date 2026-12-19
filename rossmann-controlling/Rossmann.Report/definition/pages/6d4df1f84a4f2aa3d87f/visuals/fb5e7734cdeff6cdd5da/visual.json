@@ -168,7 +168,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales per open day by competition distance'"
+                  "Value": "'Open-day sales averages are grouped by the distance to the nearest competitor.'"
                 }
               }
             }

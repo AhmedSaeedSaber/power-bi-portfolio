@@ -154,7 +154,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Adherence across the shift'"
+                  "Value": "'Line showing the share of scheduled minutes adhered to in each half-hour.'"
                 }
               }
             }

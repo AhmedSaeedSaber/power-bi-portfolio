@@ -110,7 +110,18 @@ table _Measures
 		displayFolder: Delivery
 		lineageTag: 680a98aa-51e7-45ea-be95-66e579023f2d
 
-	measure 'Category Rank' = IF ( NOT ISBLANK ( [Revenue] ), RANKX ( ALLSELECTED ( dim_product[Category] ), [Revenue], , DESC, DENSE ) )
+	measure 'Category Rank' =
+			VAR CurrentValue = [Selected Category Value]
+			VAR Categories =
+			    FILTER (
+			        ALLSELECTED ( dim_product[Category] ),
+			        NOT ISBLANK ( [Selected Category Value] )
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentValue ),
+			        RANKX ( Categories, [Selected Category Value], CurrentValue, DESC, DENSE )
+			    )
 		formatString: #,0
 		displayFolder: Ranking
 		lineageTag: 53f5c951-74b6-4f2c-8284-87faa8ff1f7a
@@ -140,10 +151,24 @@ table _Measures
 		displayFolder: Ranking
 		lineageTag: ce4735f1-6a1c-401b-a078-2e23efc6affc
 
-	measure 'Category Metric' = IF ( [Category Rank] <= 10, SWITCH ( SELECTEDVALUE ( Metric[Metric], "Revenue" ), "Orders", [Orders], "AOV", [AOV], [Revenue] ) )
-		formatString: #,0
+	measure 'Selected Category Value' =
+			SWITCH (
+			    SELECTEDVALUE ( Metric[Metric], "Revenue" ),
+			    "Orders", [Orders],
+			    "AOV", [AOV],
+			    [Revenue]
+			)
+		isHidden
+		displayFolder: Ranking
+
+	measure 'Category Metric' =
+			VAR Position = [Category Rank]
+			RETURN
+			    IF ( NOT ISBLANK ( Position ) && Position <= 10, [Selected Category Value] )
 		displayFolder: Ranking
 		lineageTag: 4d2c02fa-07e0-4ffb-b060-e53e4368a4fd
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( Metric[Metric], "Revenue" ) = "Orders", "#,0", "R$ #,0.00" )
 
 	measure 'Repeat Customers' = VAR Buyers = CALCULATETABLE ( VALUES ( dim_order[Customer] ), TREATAS ( VALUES ( fact_sales[OrderId] ), dim_order[OrderId] ) ) RETURN COUNTROWS ( FILTER ( Buyers, VAR ThisCustomer = dim_order[Customer] RETURN CALCULATE ( [Orders], KEEPFILTERS ( dim_order[Customer] = ThisCustomer ) ) > 1 ) )
 		formatString: #,0

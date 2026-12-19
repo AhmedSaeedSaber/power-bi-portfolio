@@ -1,5 +1,9 @@
-expression DataFolder = "C:\Users\ahmed.saeed\Documents\Codex\2026-12-19\create-these-projects\outputs\adherence-analysis\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression DataFolder = "" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=false]
 	lineageTag: cd3e4612-71b2-481d-8e14-81186e9d3f78
 
 	annotation PBI_ResultType = Text
 
+expression ResolvedDataFolder =
+		if DataFolder = null or Text.Trim(DataFolder) = "" then
+		    error Error.Record("DataFolder not configured", "Set the DataFolder parameter to the absolute path of this project's data folder, then refresh.", null)
+		else Text.Trim(DataFolder)

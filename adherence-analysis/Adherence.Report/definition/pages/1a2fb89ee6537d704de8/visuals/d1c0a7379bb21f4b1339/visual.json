@@ -220,7 +220,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Schedule and paid-time indicators'"
+                  "Value": "'Six cards summarize adherence, conformance, paid shrinkage, idle time, occupancy and below-target agents.'"
                 }
               }
             }

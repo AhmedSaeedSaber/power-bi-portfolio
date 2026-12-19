@@ -61,6 +61,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Method note gives the five-minute adherence tolerance and the compatible phone and ready-idle statuses.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

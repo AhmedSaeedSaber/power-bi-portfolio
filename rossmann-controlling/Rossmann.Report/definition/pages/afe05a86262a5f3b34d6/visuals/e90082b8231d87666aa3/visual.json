@@ -61,6 +61,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Navigation note identifies this as a selected-store drillthrough.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

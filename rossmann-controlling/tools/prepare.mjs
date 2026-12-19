@@ -155,6 +155,11 @@ function rossmannDemo() {
   return {stores,rows};
 }
 export function rossmann(source,out) {
+  const assumptions = JSON.parse(fs.readFileSync(new URL('./assumptions.json', import.meta.url), 'utf8'));
+  const {planGrowthRate} = assumptions;
+  if (!Number.isFinite(planGrowthRate) || planGrowthRate < -1) {
+    throw new Error('planGrowthRate in tools/assumptions.json must be a finite decimal rate of at least -1.');
+  }
   const {stores,rows} = source?{stores:records(path.join(source,'store.csv')),rows:records(path.join(source,'train.csv'))}:rossmannDemo();
   writeCsv(out,'dim_store',['Store','StoreType','Assortment','CompetitionDistance','DistanceBand','DistanceSort','Promo2','PromoInterval','Promo2StartYear','Promo2StartWeek'],
     stores.map(r=>{
@@ -179,7 +184,7 @@ export function rossmann(source,out) {
     const days=new Date(Date.UTC(2015,i,0)).getUTCDate();
     if(monthDays.get(base)!==days||monthDays.get(next)!==days) continue;
     const historical=monthSales.get(base);
-    plan.push([+r.Store,201500+i,historical,(historical*108/100).toFixed(2),monthSales.get(next)]);
+    plan.push([+r.Store,201500+i,historical,(historical*(1+planGrowthRate)).toFixed(2),monthSales.get(next)]);
   }
   writeCsv(out,'plan',['Store','MonthKey','Base2014','PlanSales','ComparableActual'],plan);
   writeCsv(out,'dataset_info',['Dataset'],[[source?'Official Kaggle competition data':'Generated Rossmann-style demo']]);

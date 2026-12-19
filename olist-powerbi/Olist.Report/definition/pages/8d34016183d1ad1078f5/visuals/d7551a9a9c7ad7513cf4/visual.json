@@ -61,6 +61,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scope note identifies the marketplace product comparison.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

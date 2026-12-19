@@ -189,7 +189,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly revenue versus prior year'"
+                  "Value": "'Current and year-ago item revenue are plotted against the purchase month in BRL.'"
                 }
               }
             }

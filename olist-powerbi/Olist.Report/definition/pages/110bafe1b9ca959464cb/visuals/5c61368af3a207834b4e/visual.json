@@ -237,7 +237,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Order history'"
+                  "Value": "'Seller order table with purchase date, promised and delivered dates, lateness, ratings and item revenue.'"
                 }
               }
             }

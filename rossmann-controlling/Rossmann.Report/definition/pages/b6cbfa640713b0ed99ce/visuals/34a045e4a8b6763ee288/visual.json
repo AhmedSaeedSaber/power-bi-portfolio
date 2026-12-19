@@ -189,7 +189,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly sales and prior year'"
+                  "Value": "'Two lines show the chain’s sales for each calendar month and the same month one year earlier.'"
                 }
               }
             }

@@ -155,7 +155,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales per open day by store type and assortment'"
+                  "Value": "'Cross-tab compares mean open-day sales for each store type and assortment combination.'"
                 }
               }
             }

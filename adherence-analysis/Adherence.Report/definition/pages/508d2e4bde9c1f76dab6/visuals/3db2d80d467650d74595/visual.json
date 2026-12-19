@@ -190,7 +190,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Weekly adherence versus target'"
+                  "Value": "'Lines show the scheduled adherence percentage each week and a constant 90% reference.'"
                 }
               }
             }

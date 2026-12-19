@@ -188,7 +188,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Variance % by store and month'"
+                  "Value": "'Pivot table compares signed percentage variance by store and month, with above- and below-plan shading.'"
                 }
               }
             }

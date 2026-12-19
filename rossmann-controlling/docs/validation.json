@@ -3,21 +3,21 @@
   "tables": {
     "dim_month": 36,
     "dim_date": 1095,
-    "dim_store": 84,
-    "fact_store_day": 79128,
-    "plan": 588,
+    "dim_store": 1115,
+    "fact_store_day": 1017209,
+    "plan": 7625,
     "dataset_info": 1
   },
   "results": {
     "totals": [
       {
-        "records": 79128,
-        "stores": 84,
+        "records": 1017209,
+        "stores": 1115,
         "first_date": "2013-01-01",
         "last_date": "2015-07-31",
-        "sales": 417672927,
-        "customers": 48814415,
-        "open_days": 67046
+        "sales": 5873180623,
+        "customers": 644041755,
+        "open_days": 844392
       }
     ],
     "missing_keys": [
@@ -27,10 +27,10 @@
     ],
     "plan": [
       {
-        "matched_store_months": 588,
-        "plan": 99414960.12,
-        "actual": 96416681,
-        "variance": -2998279.12,
+        "matched_store_months": 7625,
+        "plan": 1417905334.8,
+        "actual": 1356384650,
+        "variance": -61520684.8,
         "max_plan_difference": 0
       }
     ],
@@ -42,73 +42,74 @@
     "promo": [
       {
         "promo": 0,
-        "days": 48452,
-        "sales_per_day": 5755.35
+        "days": 467496,
+        "sales_per_day": 5929.41
       },
       {
         "promo": 1,
-        "days": 18594,
-        "sales_per_day": 7465.56
+        "days": 376896,
+        "sales_per_day": 8228.28
       }
     ],
     "types": [
       {
         "store_type": "a",
-        "promo": 7444.46,
-        "regular": 5732.62
+        "promo": 8304.1,
+        "regular": 5808.5
       },
       {
         "store_type": "b",
-        "promo": 6993.69,
-        "regular": 5426.91
+        "promo": 11307.99,
+        "regular": 9566.86
       },
       {
         "store_type": "c",
-        "promo": 7422.62,
-        "regular": 5715.56
+        "promo": 8042,
+        "regular": 6028.06
       },
       {
         "store_type": "d",
-        "promo": 8001.59,
-        "regular": 6146.2
+        "promo": 8017.83,
+        "regular": 5855.27
       }
     ],
     "months": [
       {
         "month": "2015-01",
-        "actual": 13853362,
-        "plan": 14363401.68
+        "actual": 198843730,
+        "plan": 202773009.96
       },
       {
         "month": "2015-02",
-        "actual": 12777753,
-        "plan": 13182720.84
+        "actual": 178275458,
+        "plan": 193238651.16
       },
       {
         "month": "2015-03",
-        "actual": 13882182,
-        "plan": 14190697.8
+        "actual": 205631683,
+        "plan": 208461442.32
       },
       {
         "month": "2015-04",
-        "actual": 13781566,
-        "plan": 14314031.64
+        "actual": 197918886,
+        "plan": 210108575.16
       },
       {
         "month": "2015-05",
-        "actual": 13273099,
-        "plan": 14121035.64
+        "actual": 189143897,
+        "plan": 210268717.56
       },
       {
         "month": "2015-06",
-        "actual": 13894982,
-        "plan": 13763764.08
+        "actual": 207363373,
+        "plan": 205250815.08
       },
       {
         "month": "2015-07",
-        "actual": 14953737,
-        "plan": 15479308.44
+        "actual": 179207623,
+        "plan": 187804123.56
       }
     ]
-  }
+  },
+  "source": "Rossmann Store Sales training data and store metadata"
 }

@@ -61,6 +61,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Page heading links delivery timing with the buyer’s review.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

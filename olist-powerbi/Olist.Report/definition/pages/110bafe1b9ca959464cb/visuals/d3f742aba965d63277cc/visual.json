@@ -192,7 +192,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Seller snapshot'"
+                  "Value": "'Cards give the drilled-through seller’s item revenue, order count, late share and review average.'"
                 }
               }
             }

@@ -206,7 +206,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Marketplace performance'"
+                  "Value": "'Five cards show item revenue, order count, order value, on-time share and latest-review average.'"
                 }
               }
             }

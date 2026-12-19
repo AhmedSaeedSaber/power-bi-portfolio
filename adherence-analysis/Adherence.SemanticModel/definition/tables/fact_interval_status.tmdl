@@ -96,7 +96,7 @@ table fact_interval_status
 		mode: import
 		source =
 				let
-				    Csv = Csv.Document(File.Contents(DataFolder & "\fact_interval_status.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Csv = Csv.Document(File.Contents(ResolvedDataFolder & "\fact_interval_status.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
 				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
 				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"AgentKey", Int64.Type}, {"Date", type date}, {"IntervalKey", Int64.Type}, {"ScheduledStatus", type text}, {"ActualStatus", type text}, {"ScheduledMinutes", Int64.Type}, {"ActualMinutes", Int64.Type}, {"PaidMinutes", Int64.Type}, {"DeviationMinutes", Int64.Type}, {"AdheredMinutes", Int64.Type}, {"ConformedMinutes", Int64.Type}, {"ProductiveMinutes", Int64.Type}, {"IdleMinutes", Int64.Type}, {"ShrinkageMinutes", Int64.Type}}, "en-US")

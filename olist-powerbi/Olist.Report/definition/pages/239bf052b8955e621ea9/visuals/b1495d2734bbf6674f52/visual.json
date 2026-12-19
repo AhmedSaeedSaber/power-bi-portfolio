@@ -178,7 +178,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue reconciliation'"
+                  "Value": "'Cards compare model item revenue with the import-control total and report the difference.'"
                 }
               }
             }
