@@ -1,0 +1,239 @@
+{
+  "engine": "SQLite",
+  "tables": {
+    "dim_date": 1096,
+    "dim_customer": 99441,
+    "dim_seller": 3095,
+    "dim_product": 32951,
+    "dim_order": 98816,
+    "fact_sales": 112108,
+    "data_quality": 9
+  },
+  "results": {
+    "revenue": [
+      {
+        "revenue": 13496408.43,
+        "orders": 98205,
+        "items": 112108,
+        "freight": 2241259.09
+      }
+    ],
+    "control": [
+      {
+        "Metric": "Canceled orders",
+        "Value": 625
+      },
+      {
+        "Metric": "Duplicate order IDs",
+        "Value": 0
+      },
+      {
+        "Metric": "Included item rows",
+        "Value": 112108
+      },
+      {
+        "Metric": "Included orders missing delivery date",
+        "Value": 2346
+      },
+      {
+        "Metric": "Orders with included items",
+        "Value": 98205
+      },
+      {
+        "Metric": "Revenue control (BRL)",
+        "Value": 13496408.43
+      },
+      {
+        "Metric": "Review records",
+        "Value": 99224
+      },
+      {
+        "Metric": "Source item rows",
+        "Value": 112650
+      },
+      {
+        "Metric": "Source orders",
+        "Value": 99441
+      }
+    ],
+    "missing_keys": [
+      {
+        "missing": 0
+      }
+    ],
+    "delivery": [
+      {
+        "band": "On time or early",
+        "rated": 89443,
+        "rating": 4.29
+      },
+      {
+        "band": "1–3 days late",
+        "rated": 1852,
+        "rating": 3.291
+      },
+      {
+        "band": "4–7 days late",
+        "rated": 1748,
+        "rating": 2.103
+      },
+      {
+        "band": "8+ days late",
+        "rated": 2781,
+        "rating": 1.696
+      }
+    ],
+    "punctuality": [
+      {
+        "eligible": 96470,
+        "late": 6534
+      }
+    ],
+    "retention": [
+      {
+        "buyers": 94989,
+        "repeat": 2887
+      }
+    ],
+    "categories": [
+      {
+        "category": "health beauty",
+        "revenue": 1255695.13
+      },
+      {
+        "category": "watches gifts",
+        "revenue": 1198185.21
+      },
+      {
+        "category": "bed bath table",
+        "revenue": 1035964.06
+      },
+      {
+        "category": "sports leisure",
+        "revenue": 979740.92
+      },
+      {
+        "category": "computers accessories",
+        "revenue": 904322.02
+      },
+      {
+        "category": "furniture decor",
+        "revenue": 727465.05
+      },
+      {
+        "category": "housewares",
+        "revenue": 626825.8
+      },
+      {
+        "category": "cool stuff",
+        "revenue": 620835.39
+      },
+      {
+        "category": "auto",
+        "revenue": 586620.73
+      },
+      {
+        "category": "garden tools",
+        "revenue": 481009.94
+      }
+    ],
+    "months": [
+      {
+        "month": "2016-09",
+        "revenue": 207.86
+      },
+      {
+        "month": "2016-10",
+        "revenue": 46514.99
+      },
+      {
+        "month": "2016-12",
+        "revenue": 10.9
+      },
+      {
+        "month": "2017-01",
+        "revenue": 120098.27
+      },
+      {
+        "month": "2017-02",
+        "revenue": 244959.35
+      },
+      {
+        "month": "2017-03",
+        "revenue": 368341.32
+      },
+      {
+        "month": "2017-04",
+        "revenue": 353842.98
+      },
+      {
+        "month": "2017-05",
+        "revenue": 503159.19
+      },
+      {
+        "month": "2017-06",
+        "revenue": 429916.61
+      },
+      {
+        "month": "2017-07",
+        "revenue": 492287.3
+      },
+      {
+        "month": "2017-08",
+        "revenue": 568245.79
+      },
+      {
+        "month": "2017-09",
+        "revenue": 621415.91
+      },
+      {
+        "month": "2017-10",
+        "revenue": 660179.62
+      },
+      {
+        "month": "2017-11",
+        "revenue": 1003862.14
+      },
+      {
+        "month": "2017-12",
+        "revenue": 742183.79
+      },
+      {
+        "month": "2018-01",
+        "revenue": 945456.29
+      },
+      {
+        "month": "2018-02",
+        "revenue": 837895.43
+      },
+      {
+        "month": "2018-03",
+        "revenue": 981051.06
+      },
+      {
+        "month": "2018-04",
+        "revenue": 993592.98
+      },
+      {
+        "month": "2018-05",
+        "revenue": 992871.75
+      },
+      {
+        "month": "2018-06",
+        "revenue": 863265.53
+      },
+      {
+        "month": "2018-07",
+        "revenue": 878044.27
+      },
+      {
+        "month": "2018-08",
+        "revenue": 848860.1
+      },
+      {
+        "month": "2018-09",
+        "revenue": 145
+      }
+    ]
+  }
+}

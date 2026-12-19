@@ -1,0 +1,46 @@
+table plan
+	lineageTag: 4f14410a-b823-471c-8038-6c38ee57abb9
+
+	column Store
+		dataType: int64
+		isHidden
+		lineageTag: 421b1aa1-9631-4cb4-b46d-3826e4a3b6f1
+		summarizeBy: none
+		sourceColumn: Store
+
+	column MonthKey
+		dataType: int64
+		isHidden
+		lineageTag: 5fcf21eb-5d13-43aa-ac65-1a58e576cf00
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+	column Base2014
+		dataType: int64
+		lineageTag: 473f5a1d-6005-4eba-a64b-c07fd9b4a176
+		summarizeBy: none
+		sourceColumn: Base2014
+
+	column PlanSales
+		dataType: decimal
+		lineageTag: 9780ea9f-7d79-439d-92db-684ab6b32d50
+		summarizeBy: none
+		sourceColumn: PlanSales
+
+	column ComparableActual
+		dataType: int64
+		lineageTag: ed64c39d-9c88-45bd-a894-415b0da6e218
+		summarizeBy: none
+		sourceColumn: ComparableActual
+
+	partition plan = m
+		mode: import
+		source =
+				let
+				    Csv = Csv.Document(File.Contents(DataFolder & "\plan.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"Store", Int64.Type}, {"MonthKey", Int64.Type}, {"Base2014", Int64.Type}, {"PlanSales", Currency.Type}, {"ComparableActual", Int64.Type}}, "en-US")
+				in
+				    Typed
+

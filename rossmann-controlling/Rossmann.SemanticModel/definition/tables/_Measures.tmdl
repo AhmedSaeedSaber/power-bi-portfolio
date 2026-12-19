@@ -1,0 +1,137 @@
+table _Measures
+	lineageTag: 139d06cf-f4de-48e2-b2b7-c138a3a0a58b
+
+	measure Sales = SUM ( fact_store_day[Sales] )
+		formatString: € #,0
+		displayFolder: Overview
+		lineageTag: b0f127a8-5d74-4a16-9098-a392e862396c
+
+	measure Customers = SUM ( fact_store_day[Customers] )
+		formatString: #,0
+		displayFolder: Overview
+		lineageTag: 32cf78e1-6ad5-490b-aafc-4dd4bdfefc13
+
+	measure 'Open Days' = CALCULATE ( COUNTROWS ( fact_store_day ), KEEPFILTERS ( fact_store_day[Open] = 1 ) )
+		formatString: #,0
+		displayFolder: Overview
+		lineageTag: 13696332-6669-4ed2-9e9e-02176df9bf8b
+
+	measure 'Closed Days' = CALCULATE ( COUNTROWS ( fact_store_day ), KEEPFILTERS ( fact_store_day[Open] = 0 ) )
+		formatString: #,0
+		displayFolder: Overview
+		lineageTag: 269ee89a-7b2a-4615-9657-9fffdbec1243
+
+	measure 'Sales per Open Day' = DIVIDE ( CALCULATE ( [Sales], KEEPFILTERS ( fact_store_day[Open] = 1 ) ), [Open Days] )
+		formatString: € #,0
+		displayFolder: Overview
+		lineageTag: 03caffb2-6e3b-469d-9224-ca469f6d60bc
+
+	measure 'Sales per Customer' = DIVIDE ( [Sales], [Customers] )
+		formatString: € #,0.00
+		displayFolder: Overview
+		lineageTag: 6a7d42c3-f813-4c49-a919-132b9164f10e
+
+	measure 'Sales LY' = CALCULATE ( [Sales], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+		formatString: € #,0
+		displayFolder: Time
+		lineageTag: fe7e13a0-4fd1-44c5-9065-92c3af5da12b
+
+	measure 'YoY %' = DIVIDE ( [Sales] - [Sales LY], [Sales LY] )
+		formatString: 0.0%
+		displayFolder: Time
+		lineageTag: 7d96b8dc-76b8-4fb8-9172-33b1a346d412
+
+	measure 'Sales 7D Avg' = VAR Dates = DATESINPERIOD ( dim_date[Date], MAX ( dim_date[Date] ), -7, DAY ) RETURN IF ( NOT ISBLANK ( [Sales] ), AVERAGEX ( Dates, CALCULATE ( [Sales] ) ) )
+		formatString: € #,0
+		displayFolder: Time
+		lineageTag: a16e5348-3e59-4ea9-8396-4bed7c894ebb
+
+	measure 'Promo Uplift %' = VAR Promo = CALCULATE ( [Sales per Open Day], fact_store_day[Promo] = 1 ) VAR Regular = CALCULATE ( [Sales per Open Day], fact_store_day[Promo] = 0 ) RETURN IF ( NOT ISBLANK ( Promo ), DIVIDE ( Promo - Regular, Regular ) )
+		formatString: 0.0%
+		displayFolder: Promotions
+		lineageTag: 1ce71ff7-a572-458f-9002-521b30303496
+
+	measure 'Holiday Uplift %' = VAR Holiday = CALCULATE ( [Sales per Open Day], fact_store_day[StateHoliday] <> "0" ) VAR Normal = CALCULATE ( [Sales per Open Day], fact_store_day[StateHoliday] = "0" ) RETURN IF ( NOT ISBLANK ( Holiday ), DIVIDE ( Holiday - Normal, Normal ) )
+		formatString: 0.0%
+		displayFolder: Promotions
+		lineageTag: b442cb3f-5366-4f2e-8d8b-c1b6d4a86345
+
+	measure 'Promo Sales' = CALCULATE ( [Sales], KEEPFILTERS ( fact_store_day[Promo] = 1 ) )
+		formatString: € #,0
+		displayFolder: Promotions
+		lineageTag: 1023b459-fcbb-41de-af87-867bf4d26e7e
+
+	measure 'Store Rank' = IF ( NOT ISBLANK ( [Sales] ), RANKX ( ALLSELECTED ( dim_store[Store] ), [Sales], , DESC, DENSE ) )
+		formatString: #,0
+		displayFolder: Ranking
+		lineageTag: 2e6bcdbc-988d-4563-ba5a-5f653d17e570
+
+	measure 'Top Store Sales' = IF ( [Store Rank] <= 10, [Sales] )
+		formatString: € #,0
+		displayFolder: Ranking
+		lineageTag: 22bf0961-3040-4d38-b8d3-932aa60bc2b8
+
+	measure 'Bottom Store Sales' = IF ( NOT ISBLANK ( [Sales] ) && RANKX ( ALLSELECTED ( dim_store[Store] ), [Sales], , ASC, DENSE ) <= 10, [Sales] )
+		formatString: € #,0
+		displayFolder: Ranking
+		lineageTag: 12b29617-5264-4348-91ff-3978cfb17273
+
+	measure '% of Chain' = DIVIDE ( [Sales], CALCULATE ( [Sales], REMOVEFILTERS ( dim_store ) ) )
+		formatString: 0.0%
+		displayFolder: Ranking
+		lineageTag: a7048738-e076-4be1-b14d-33bdd60b6a77
+
+	measure 'Plan Sales' = SUM ( plan[PlanSales] )
+		formatString: € #,0.00
+		displayFolder: Controlling
+		lineageTag: 1d4fe014-b7b2-46a4-a73b-0f863612eb36
+
+	measure 'Comparable Actual' = SUM ( plan[ComparableActual] )
+		formatString: € #,0
+		displayFolder: Controlling
+		lineageTag: c274a348-8cb0-42a9-8250-f76acdb32180
+
+	measure Variance = IF ( NOT ISBLANK ( [Plan Sales] ), [Comparable Actual] - [Plan Sales] )
+		formatString: € #,0.00;−€ #,0.00
+		displayFolder: Controlling
+		lineageTag: 666e4332-7b76-4285-8287-456444efa511
+
+	measure 'Variance %' = DIVIDE ( [Variance], [Plan Sales] )
+		formatString: 0.0%
+		displayFolder: Controlling
+		lineageTag: 7510f4c4-87eb-4ff3-8e9c-80d87483c390
+
+	measure 'Variance Magnitude' = IF ( NOT ISBLANK ( [Plan Sales] ), ABS ( [Variance] ) )
+		formatString: € #,0
+		displayFolder: Controlling
+		lineageTag: f6de1a64-59a2-43b1-b8cc-b0872b6a1cb3
+
+	measure 'Top Variance' = IF ( NOT ISBLANK ( [Top Variance Magnitude] ), [Variance] )
+		formatString: € #,0
+		displayFolder: Controlling
+		lineageTag: c9810255-3a5f-4e9b-a6ee-ae22c8c8b6c3
+
+	measure 'Top Variance Magnitude' = VAR RankValue = RANKX ( ALLSELECTED ( dim_store[Store] ), [Variance Magnitude], , DESC, DENSE ) RETURN IF ( RankValue <= 20, [Variance Magnitude] )
+		formatString: € #,0
+		displayFolder: Controlling
+		lineageTag: 2d390aac-16af-4a0c-aadb-fc374287604e
+
+	measure 'Variance Color' = IF ( ISBLANK ( [Variance %] ), "#FFFFFF", IF ( [Variance %] < 0, "#F3D9D2", "#D7EBE5" ) )
+		displayFolder: Controlling
+		lineageTag: 24ab88bc-8ce3-4da5-804b-144765c0d6c3
+
+	measure 'Data Mode' = SELECTEDVALUE ( dataset_info[Dataset] )
+		displayFolder: Overview
+		lineageTag: b3b08826-d06c-4e55-9cd8-ac87b9a447a1
+
+	column Anchor
+		dataType: int64
+		isHidden
+		lineageTag: ef60335a-cba0-4f8f-95b0-b019c81e3252
+		summarizeBy: none
+		sourceColumn: Anchor
+
+	partition _Measures = m
+		mode: import
+		source = Table.TransformColumnTypes(#table({"Anchor"}, {{1}}), {{"Anchor", Int64.Type}})
+

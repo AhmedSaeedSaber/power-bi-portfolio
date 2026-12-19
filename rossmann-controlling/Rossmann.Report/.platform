@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Rossmann"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "05e756a6-9559-4f79-8916-f020fa2fab52"
+  }
+}

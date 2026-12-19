@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "6d95c6cf710928182326",
+  "displayName": "Category tooltip",
+  "displayOption": "FitToPage",
+  "height": 175,
+  "width": 360,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter76a76065a63f04aad9e063eb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_product"
+              }
+            },
+            "Property": "Category"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "e145d26b41e43b195d68",
+    "type": "Tooltip",
+    "parameters": [
+      {
+        "name": "Param_Filter76a76065a63f04aad9e063eb",
+        "boundFilter": "Filter76a76065a63f04aad9e063eb",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_product"
+              }
+            },
+            "Property": "Category"
+          }
+        }
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F1F5F4'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

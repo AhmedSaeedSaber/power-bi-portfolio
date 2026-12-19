@@ -1,0 +1,198 @@
+table _Measures
+	lineageTag: d784b2ae-c433-4356-9922-c43e10d93cd3
+
+	measure Revenue = SUM ( fact_sales[Price] )
+		formatString: R$ #,0.00
+		displayFolder: Sales
+		lineageTag: 00063ced-4cdd-4a2f-87a9-2000855e694a
+
+	measure Freight = SUM ( fact_sales[Freight] )
+		formatString: R$ #,0.00
+		displayFolder: Sales
+		lineageTag: 489c67a4-51a0-4397-b00c-eb645ed76210
+
+	measure Orders = DISTINCTCOUNT ( fact_sales[OrderId] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 5899dbff-f4a1-4426-8a9a-fec812b364af
+
+	measure Items = COUNTROWS ( fact_sales )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 25438c6b-51cb-4f94-80cd-b6ef242ede54
+
+	measure Customers = CALCULATE ( DISTINCTCOUNT ( dim_order[Customer] ), TREATAS ( VALUES ( fact_sales[OrderId] ), dim_order[OrderId] ) )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 2bcf92b1-fe2e-48b7-a9f8-0e6fb914868b
+
+	measure AOV = DIVIDE ( [Revenue], [Orders] )
+		formatString: R$ #,0.00
+		displayFolder: Sales
+		lineageTag: 1dbff664-90f5-41c4-b360-a8389fdb9ed1
+
+	measure 'Items per Order' = DIVIDE ( [Items], [Orders] )
+		formatString: #,0.0
+		displayFolder: Sales
+		lineageTag: 94057623-0bbc-4c18-9db6-b92137535227
+
+	measure 'Revenue per Customer' = DIVIDE ( [Revenue], [Customers] )
+		formatString: R$ #,0.00
+		displayFolder: Customers
+		lineageTag: 9747a343-e189-4465-b887-6a42921895d8
+
+	measure 'Average Item Price' = DIVIDE ( [Revenue], [Items] )
+		formatString: R$ #,0.00
+		displayFolder: Sales
+		lineageTag: 5b1d6c05-6933-457b-9c22-da6c773bdb2d
+
+	measure 'Revenue LY' = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+		formatString: R$ #,0.00
+		displayFolder: Time
+		lineageTag: e60b48fb-f8f6-4c25-962d-6e6b08c7ad5d
+
+	measure 'Revenue YTD' = TOTALYTD ( [Revenue], dim_date[Date] )
+		formatString: R$ #,0.00
+		displayFolder: Time
+		lineageTag: 5a03523e-4bd3-455b-accf-7d740c11d61b
+
+	measure 'YoY %' = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )
+		formatString: 0.0%
+		displayFolder: Time
+		lineageTag: ac402a0a-f5e8-443f-abc3-11335ca04686
+
+	measure 'MoM %' = VAR Previous = CALCULATE ( [Revenue], DATEADD ( dim_date[Date], -1, MONTH ) ) RETURN DIVIDE ( [Revenue] - Previous, Previous )
+		formatString: 0.0%
+		displayFolder: Time
+		lineageTag: 351d5388-1936-42bc-8ce5-15affb3f657b
+
+	measure 'Revenue 3M Avg' = VAR Dates = DATESINPERIOD ( dim_date[Date], MAX ( dim_date[Date] ), -3, MONTH ) RETURN CALCULATE ( AVERAGEX ( VALUES ( dim_date[Month] ), [Revenue] ), Dates )
+		formatString: R$ #,0.00
+		displayFolder: Time
+		lineageTag: 4f66006a-4d15-461c-8456-28e71aa79e5b
+
+	measure 'Delivered Orders' = CALCULATE ( [Orders], KEEPFILTERS ( dim_order[Status] = "delivered" ), KEEPFILTERS ( NOT ISBLANK ( dim_order[IsLate] ) ) )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: 55b6932d-bc11-45ee-8e7e-b6abbea637ba
+
+	measure 'Late Orders' = CALCULATE ( [Delivered Orders], KEEPFILTERS ( dim_order[IsLate] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: eab5581c-87f8-494d-ac24-0e720b78e3c3
+
+	measure 'On-time %' = DIVIDE ( [Delivered Orders] - COALESCE ( [Late Orders], 0 ), [Delivered Orders] )
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: d0d9a993-da8c-486d-ae6d-96acab92c2c7
+
+	measure 'Late %' = DIVIDE ( COALESCE ( [Late Orders], 0 ), [Delivered Orders] )
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: b6675293-7172-4d5c-94ee-62b58efba95c
+
+	measure 'Late Color' = IF ( ISBLANK ( [Late %] ), "#FFFFFF", IF ( [Late %] > 0.10, "#F3D9D2", "#D7EBE5" ) )
+		displayFolder: Delivery
+		lineageTag: 5e8677ce-8e9b-4d90-a535-b2f36f1af174
+
+	measure 'Avg Delivery Days' = CALCULATE ( AVERAGE ( dim_order[DeliveryDays] ), TREATAS ( VALUES ( fact_sales[OrderId] ), dim_order[OrderId] ) )
+		formatString: #,0.0
+		displayFolder: Delivery
+		lineageTag: d75d7e4a-371f-4f3e-86c6-42ea98fae92c
+
+	measure 'Avg Review' = CALCULATE ( AVERAGE ( dim_order[ReviewScore] ), TREATAS ( VALUES ( fact_sales[OrderId] ), dim_order[OrderId] ) )
+		formatString: 0.00
+		displayFolder: Delivery
+		lineageTag: e318628f-28af-4e93-bb68-cdbc57c33501
+
+	measure 'Low Score %' = VAR Rated = CALCULATE ( [Orders], KEEPFILTERS ( NOT ISBLANK ( dim_order[ReviewScore] ) ) ) VAR Low = CALCULATE ( [Orders], KEEPFILTERS ( dim_order[ReviewScore] IN { 1, 2 } ) ) RETURN DIVIDE ( COALESCE ( Low, 0 ), Rated )
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: 680a98aa-51e7-45ea-be95-66e579023f2d
+
+	measure 'Category Rank' = IF ( NOT ISBLANK ( [Revenue] ), RANKX ( ALLSELECTED ( dim_product[Category] ), [Revenue], , DESC, DENSE ) )
+		formatString: #,0
+		displayFolder: Ranking
+		lineageTag: 53f5c951-74b6-4f2c-8284-87faa8ff1f7a
+
+	measure 'Product Rank' = IF ( NOT ISBLANK ( [Revenue] ), RANKX ( ALLSELECTED ( dim_product[Product] ), [Revenue], , DESC, DENSE ) )
+		formatString: #,0
+		displayFolder: Ranking
+		lineageTag: 78d02f69-891b-42c3-acde-32a72c33e5b8
+
+	measure 'Top Product Revenue' = IF ( [Product Rank] <= 20, [Revenue] )
+		formatString: R$ #,0.00
+		displayFolder: Ranking
+		lineageTag: 5f8283b7-e9aa-4a27-b360-50bf0ec77c10
+
+	measure 'Top Product Rank' = IF ( [Product Rank] <= 20, [Product Rank] )
+		formatString: #,0
+		displayFolder: Ranking
+		lineageTag: 03900ae5-3927-470d-bfcb-50596f461b38
+
+	measure 'Top Product Share' = IF ( [Product Rank] <= 20, [% of Revenue] )
+		formatString: 0.0%
+		displayFolder: Ranking
+		lineageTag: 0fe7a1cd-c2ac-4a8d-aba6-45e69f0a8119
+
+	measure '% of Revenue' = DIVIDE ( [Revenue], CALCULATE ( [Revenue], REMOVEFILTERS ( dim_product ) ) )
+		formatString: 0.0%
+		displayFolder: Ranking
+		lineageTag: ce4735f1-6a1c-401b-a078-2e23efc6affc
+
+	measure 'Category Metric' = IF ( [Category Rank] <= 10, SWITCH ( SELECTEDVALUE ( Metric[Metric], "Revenue" ), "Orders", [Orders], "AOV", [AOV], [Revenue] ) )
+		formatString: #,0
+		displayFolder: Ranking
+		lineageTag: 4d2c02fa-07e0-4ffb-b060-e53e4368a4fd
+
+	measure 'Repeat Customers' = VAR Buyers = CALCULATETABLE ( VALUES ( dim_order[Customer] ), TREATAS ( VALUES ( fact_sales[OrderId] ), dim_order[OrderId] ) ) RETURN COUNTROWS ( FILTER ( Buyers, VAR ThisCustomer = dim_order[Customer] RETURN CALCULATE ( [Orders], KEEPFILTERS ( dim_order[Customer] = ThisCustomer ) ) > 1 ) )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: cee8c8b5-6db6-4e3b-9041-39f6c09cf3fc
+
+	measure 'Repeat Rate %' = DIVIDE ( COALESCE ( [Repeat Customers], 0 ), [Customers] )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: 4ac51ab5-efe5-41fa-bf02-eec5ad88c134
+
+	measure 'Cohort Retention %' = VAR Size = CALCULATE ( [Customers], REMOVEFILTERS ( dim_order[MonthsSinceFirst] ), REMOVEFILTERS ( dim_date ), dim_order[MonthsSinceFirst] = 0 ) RETURN DIVIDE ( [Customers], Size )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: 82cc5134-f8a9-4e4d-9e41-da80775a89b6
+
+	measure 'Top Customer Revenue' = IF ( MIN ( dim_customer[CustomerRank] ) <= 20, [Revenue] )
+		formatString: R$ #,0.00
+		displayFolder: Customers
+		lineageTag: 87947156-73c1-4dac-89fe-0556776c67f8
+
+	measure 'Top Customer Orders' = IF ( MIN ( dim_customer[CustomerRank] ) <= 20, [Orders] )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 854de25e-4c1a-4340-93c5-a47d7d5268ad
+
+	measure 'Audit Value' = SUM ( data_quality[Value] )
+		formatString: #,0.##
+		displayFolder: Quality
+		lineageTag: 42eb57da-2678-430f-8dd4-141207db2d49
+
+	measure 'Revenue Control' = CALCULATE ( [Audit Value], data_quality[Metric] = "Revenue control (BRL)" )
+		formatString: R$ #,0.00
+		displayFolder: Quality
+		lineageTag: 2a214ce5-7e03-4334-92df-b8722598aae6
+
+	measure 'Revenue Difference' = IF ( NOT ISFILTERED ( dim_date ) && NOT ISFILTERED ( dim_customer ) && NOT ISFILTERED ( dim_product ) && NOT ISFILTERED ( dim_seller ) && NOT ISFILTERED ( dim_order ), [Revenue] - [Revenue Control] )
+		formatString: R$ #,0.00
+		displayFolder: Quality
+		lineageTag: de627355-1217-4cac-b1b3-40169155262d
+
+	column Anchor
+		dataType: int64
+		isHidden
+		lineageTag: ba96cc39-b327-4a3f-b41a-487589ba005c
+		summarizeBy: none
+		sourceColumn: Anchor
+
+	partition _Measures = m
+		mode: import
+		source = Table.TransformColumnTypes(#table({"Anchor"}, {{1}}), {{"Anchor", Int64.Type}})
+

@@ -1,0 +1,43 @@
+table dim_interval
+	lineageTag: 8325ee64-26b4-4a3e-893a-22f56efa3e93
+
+	column IntervalKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 6b6e55df-279a-4eb8-bc3c-15d3b0504882
+		summarizeBy: none
+		sourceColumn: IntervalKey
+
+	column Interval
+		dataType: string
+		lineageTag: 8ba50253-d5e0-48fe-8a76-7652f457a77f
+		summarizeBy: none
+		sourceColumn: Interval
+		sortByColumn: IntervalKey
+
+	column Hour
+		dataType: string
+		lineageTag: b1a8a387-10ad-4a9a-8923-ba835e2c9383
+		summarizeBy: none
+		sourceColumn: Hour
+		sortByColumn: HourSort
+
+	column HourSort
+		dataType: int64
+		isHidden
+		lineageTag: ef2e1881-6721-4157-885c-b3999504c99e
+		summarizeBy: none
+		sourceColumn: HourSort
+
+	partition dim_interval = m
+		mode: import
+		source =
+				let
+				    Csv = Csv.Document(File.Contents(DataFolder & "\dim_interval.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"IntervalKey", Int64.Type}, {"Interval", type text}, {"Hour", type text}, {"HourSort", Int64.Type}}, "en-US")
+				in
+				    Typed
+

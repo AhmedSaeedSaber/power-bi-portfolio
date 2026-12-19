@@ -1,0 +1,53 @@
+table dim_customer
+	lineageTag: 9e4fecce-9086-4073-839e-7fde5a599a28
+
+	column CustomerKey
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 5672c13e-4289-4617-aaac-2787491ec889
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column Customer
+		dataType: string
+		lineageTag: ad20e470-807b-40da-ba65-314e69f03de3
+		summarizeBy: none
+		sourceColumn: Customer
+
+	column City
+		dataType: string
+		lineageTag: 5c63d89f-6f73-4378-8f74-8a817a02ad0d
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: 6eab5c3b-b862-4020-ab9f-9e671a679237
+		summarizeBy: none
+		sourceColumn: State
+
+	column RFMSegment
+		dataType: string
+		lineageTag: b8861304-bafe-4214-8c45-ee98b5fdb1c9
+		summarizeBy: none
+		sourceColumn: RFMSegment
+
+	column CustomerRank
+		dataType: int64
+		isHidden
+		lineageTag: 40b7f124-40b3-4451-844a-e2ee6e2f0f07
+		summarizeBy: none
+		sourceColumn: CustomerRank
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Csv = Csv.Document(File.Contents(DataFolder & "\dim_customer.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"CustomerKey", type text}, {"Customer", type text}, {"City", type text}, {"State", type text}, {"RFMSegment", type text}, {"CustomerRank", Int64.Type}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,101 @@
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+COPY 1096
+CREATE TABLE
+COPY 99441
+CREATE TABLE
+COPY 3095
+CREATE TABLE
+COPY 32951
+CREATE TABLE
+COPY 98816
+CREATE TABLE
+COPY 112108
+CREATE TABLE
+COPY 9
+COMMIT
+SET
+   revenue   | orders | items  |  freight   
+-------------+--------+--------+------------
+ 13496408.43 |  98205 | 112108 | 2241259.09
+(1 row)
+
+                metric                 |    value    
+---------------------------------------+-------------
+ Canceled orders                       |         625
+ Duplicate order IDs                   |           0
+ Included item rows                    |      112108
+ Included orders missing delivery date |        2346
+ Orders with included items            |       98205
+ Revenue control (BRL)                 | 13496408.43
+ Review records                        |       99224
+ Source item rows                      |      112650
+ Source orders                         |       99441
+(9 rows)
+
+ missing 
+---------
+       0
+(1 row)
+
+       band       | rated | rating 
+------------------+-------+--------
+ On time or early | 89443 |  4.290
+ 1–3 days late    |  1852 |  3.291
+ 4–7 days late    |  1748 |  2.103
+ 8+ days late     |  2781 |  1.696
+(4 rows)
+
+ eligible | late 
+----------+------
+    96470 | 6534
+(1 row)
+
+ buyers | repeat 
+--------+--------
+  94989 |   2887
+(1 row)
+
+       category        |  revenue   
+-----------------------+------------
+ health beauty         | 1255695.13
+ watches gifts         | 1198185.21
+ bed bath table        | 1035964.06
+ sports leisure        |  979740.92
+ computers accessories |  904322.02
+ furniture decor       |  727465.05
+ housewares            |  626825.80
+ cool stuff            |  620835.39
+ auto                  |  586620.73
+ garden tools          |  481009.94
+(10 rows)
+
+  month  |  revenue   
+---------+------------
+ 2016-09 |     207.86
+ 2016-10 |   46514.99
+ 2016-12 |      10.90
+ 2017-01 |  120098.27
+ 2017-02 |  244959.35
+ 2017-03 |  368341.32
+ 2017-04 |  353842.98
+ 2017-05 |  503159.19
+ 2017-06 |  429916.61
+ 2017-07 |  492287.30
+ 2017-08 |  568245.79
+ 2017-09 |  621415.91
+ 2017-10 |  660179.62
+ 2017-11 | 1003862.14
+ 2017-12 |  742183.79
+ 2018-01 |  945456.29
+ 2018-02 |  837895.43
+ 2018-03 |  981051.06
+ 2018-04 |  993592.98
+ 2018-05 |  992871.75
+ 2018-06 |  863265.53
+ 2018-07 |  878044.27
+ 2018-08 |  848860.10
+ 2018-09 |     145.00
+(24 rows)
+

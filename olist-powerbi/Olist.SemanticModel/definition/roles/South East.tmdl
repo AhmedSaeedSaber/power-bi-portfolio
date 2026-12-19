@@ -1,0 +1,7 @@
+role 'South East'
+	modelPermission: read
+
+	tablePermission dim_customer = dim_customer[State] IN { "SP", "RJ", "MG" }
+
+	annotation PBI_Id = 13ed90ae30e744a0ad3037d8bacfbc7e
+

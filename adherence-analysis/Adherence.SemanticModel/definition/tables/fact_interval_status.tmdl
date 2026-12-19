@@ -1,0 +1,105 @@
+table fact_interval_status
+	lineageTag: d98ac2bd-85fb-4895-951f-9eed194570da
+
+	column AgentKey
+		dataType: int64
+		isHidden
+		lineageTag: 67c89f88-a01e-4efd-b180-d63d43f34598
+		summarizeBy: none
+		sourceColumn: AgentKey
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 14e93745-2a09-4309-8332-d4537305ee9d
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IntervalKey
+		dataType: int64
+		isHidden
+		lineageTag: c31b7495-761f-4221-b181-6243e1d6452b
+		summarizeBy: none
+		sourceColumn: IntervalKey
+
+	column ScheduledStatus
+		dataType: string
+		lineageTag: 1eee3596-3e13-404b-93ef-b6c10e64653e
+		summarizeBy: none
+		sourceColumn: ScheduledStatus
+
+	column ActualStatus
+		dataType: string
+		isHidden
+		lineageTag: 84edb17e-bba9-4b82-8e28-c6855e649bbd
+		summarizeBy: none
+		sourceColumn: ActualStatus
+
+	column ScheduledMinutes
+		dataType: int64
+		lineageTag: cc1d627d-af28-4cd5-a50f-3874965dcde0
+		summarizeBy: none
+		sourceColumn: ScheduledMinutes
+
+	column ActualMinutes
+		dataType: int64
+		lineageTag: 1ecfb841-145d-4a34-bb78-c276d4f00f2d
+		summarizeBy: none
+		sourceColumn: ActualMinutes
+
+	column PaidMinutes
+		dataType: int64
+		lineageTag: c048b79b-34cc-4db9-8fb1-d52bc42bd651
+		summarizeBy: none
+		sourceColumn: PaidMinutes
+
+	column DeviationMinutes
+		dataType: int64
+		lineageTag: cf406bc7-4cb7-4bbc-a912-553c01c3abda
+		summarizeBy: none
+		sourceColumn: DeviationMinutes
+
+	column AdheredMinutes
+		dataType: int64
+		lineageTag: e5cd997f-471e-4337-92b5-04f00078d958
+		summarizeBy: none
+		sourceColumn: AdheredMinutes
+
+	column ConformedMinutes
+		dataType: int64
+		lineageTag: 450f632b-b54e-47c6-80ad-a6ab83f297e1
+		summarizeBy: none
+		sourceColumn: ConformedMinutes
+
+	column ProductiveMinutes
+		dataType: int64
+		lineageTag: 60b4c28f-d5e7-46cf-9fb9-3e30aeac15a1
+		summarizeBy: none
+		sourceColumn: ProductiveMinutes
+
+	column IdleMinutes
+		dataType: int64
+		lineageTag: 7e1dcf4d-264c-47b3-ae03-f93794490a08
+		summarizeBy: none
+		sourceColumn: IdleMinutes
+
+	column ShrinkageMinutes
+		dataType: int64
+		lineageTag: d7d88666-020d-422b-a709-396307c63927
+		summarizeBy: none
+		sourceColumn: ShrinkageMinutes
+
+	partition fact_interval_status = m
+		mode: import
+		source =
+				let
+				    Csv = Csv.Document(File.Contents(DataFolder & "\fact_interval_status.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"AgentKey", Int64.Type}, {"Date", type date}, {"IntervalKey", Int64.Type}, {"ScheduledStatus", type text}, {"ActualStatus", type text}, {"ScheduledMinutes", Int64.Type}, {"ActualMinutes", Int64.Type}, {"PaidMinutes", Int64.Type}, {"DeviationMinutes", Int64.Type}, {"AdheredMinutes", Int64.Type}, {"ConformedMinutes", Int64.Type}, {"ProductiveMinutes", Int64.Type}, {"IdleMinutes", Int64.Type}, {"ShrinkageMinutes", Int64.Type}}, "en-US")
+				in
+				    Typed
+

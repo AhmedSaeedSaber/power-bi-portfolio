@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\ahmed.saeed\Documents\Codex\2026-12-19\create-these-projects\outputs\rossmann-controlling\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d520bb28-d7e2-4ccb-9107-1fddc6c43426
+
+	annotation PBI_ResultType = Text
+

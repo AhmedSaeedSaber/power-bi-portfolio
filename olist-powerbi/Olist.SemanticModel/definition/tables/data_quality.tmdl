@@ -1,0 +1,26 @@
+table data_quality
+	lineageTag: fb7ec6fb-8ced-498c-b502-d4a1575438ab
+
+	column Metric
+		dataType: string
+		lineageTag: daac0af2-9376-4631-beb0-2efe766b49f0
+		summarizeBy: none
+		sourceColumn: Metric
+
+	column Value
+		dataType: decimal
+		lineageTag: c55e75cf-80ba-4088-838e-0661f895d285
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition data_quality = m
+		mode: import
+		source =
+				let
+				    Csv = Csv.Document(File.Contents(DataFolder & "\data_quality.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"Metric", type text}, {"Value", Currency.Type}}, "en-US")
+				in
+				    Typed
+

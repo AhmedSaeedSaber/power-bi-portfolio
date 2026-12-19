@@ -1,0 +1,21 @@
+table Metric
+	lineageTag: d0e8dcc3-f052-4555-b87b-bd4622e74e85
+
+	column Metric
+		dataType: string
+		lineageTag: ae7af16e-da2a-464a-8c5a-79a972fe5849
+		summarizeBy: none
+		sourceColumn: Metric
+		sortByColumn: Sort
+
+	column Sort
+		dataType: int64
+		isHidden
+		lineageTag: 967d301e-8757-49eb-bd1a-5f37da558f35
+		summarizeBy: none
+		sourceColumn: Sort
+
+	partition Metric = m
+		mode: import
+		source = Table.TransformColumnTypes(#table({"Metric", "Sort"}, {{"Revenue",0},{"Orders",1},{"AOV",2}}), {{"Metric", type text}, {"Sort", Int64.Type}})
+

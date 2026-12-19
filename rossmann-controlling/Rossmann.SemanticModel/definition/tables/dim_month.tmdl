@@ -1,0 +1,29 @@
+table dim_month
+	lineageTag: b67f3892-28a3-4580-b56e-d1688100d2a4
+
+	column Month
+		dataType: string
+		lineageTag: 1a5a3f8f-53aa-4a29-a02f-137e0fb20a04
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthKey
+
+	column MonthKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 501f89df-0e77-4074-aa40-89ee1712d705
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+	partition dim_month = m
+		mode: import
+		source =
+				let
+				    Csv = Csv.Document(File.Contents(DataFolder & "\dim_month.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"Month", type text}, {"MonthKey", Int64.Type}}, "en-US")
+				in
+				    Typed
+

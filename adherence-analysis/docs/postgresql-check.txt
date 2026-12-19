@@ -1,0 +1,55 @@
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+COPY 35
+CREATE TABLE
+COPY 72
+CREATE TABLE
+COPY 48
+CREATE TABLE
+COPY 6
+CREATE TABLE
+COPY 32400
+COMMIT
+SET
+ slots | agents | scheduled | actual |  paid  | adhered | conformed | productive | idle  | shrinkage 
+-------+--------+-----------+--------+--------+---------+-----------+------------+-------+-----------
+ 32400 |     72 |    972000 | 972000 | 864000 |  836670 |    869820 |     599520 | 81360 |    183120
+(1 row)
+
+ missing 
+---------
+       0
+(1 row)
+
+ bad_rows 
+----------
+        0
+(1 row)
+
+  team   | adhered | scheduled 
+---------+---------+-----------
+ Harbor  |  216120 |    243000
+ Juniper |  212850 |    243000
+ Maple   |  206820 |    243000
+ Summit  |  200880 |    243000
+(4 rows)
+
+ interval | adhered | scheduled 
+----------+---------+-----------
+ 13:00    |   41310 |     54000
+ 12:00    |   41550 |     54000
+ 12:30    |   42480 |     54000
+ 08:00    |   18630 |     21750
+ 14:00    |   46650 |     54000
+(5 rows)
+
+    week    | adhered | scheduled 
+------------+---------+-----------
+ 2026-10-05 |  167550 |    194400
+ 2026-10-12 |  167520 |    194400
+ 2026-10-19 |  166620 |    194400
+ 2026-10-26 |  167370 |    194400
+ 2026-11-02 |  167610 |    194400
+(5 rows)
+

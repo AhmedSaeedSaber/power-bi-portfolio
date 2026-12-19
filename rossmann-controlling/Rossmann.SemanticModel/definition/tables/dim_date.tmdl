@@ -1,0 +1,68 @@
+table dim_date
+	lineageTag: 34087107-b39e-4d1d-ac4b-eb69c653b0cd
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 9845e771-0ffc-4b3c-b5c9-4fbdff0c00c4
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		lineageTag: 62a70276-8424-4be9-8e63-3edef27815c6
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		lineageTag: aa33c7ca-9fb2-4957-b4a9-f466c20aab2a
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthKey
+
+	column MonthKey
+		dataType: int64
+		isHidden
+		lineageTag: 19251452-1454-4cd2-ad65-c2f17e6d80c5
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+	column Weekday
+		dataType: string
+		lineageTag: 01961c25-ca62-46ce-b0fd-0a75a63e221d
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: WeekdayNo
+
+	column WeekdayNo
+		dataType: int64
+		isHidden
+		lineageTag: 07c5f581-300c-4222-b10f-d3aa938faf5e
+		summarizeBy: none
+		sourceColumn: WeekdayNo
+
+	column WeekStart
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ccd83c78-7650-44c5-9d91-e5cc84d86339
+		summarizeBy: none
+		sourceColumn: WeekStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Csv = Csv.Document(File.Contents(DataFolder & "\dim_date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"Date", type date}, {"Year", Int64.Type}, {"Month", type text}, {"MonthKey", Int64.Type}, {"Weekday", type text}, {"WeekdayNo", Int64.Type}, {"WeekStart", type date}}, "en-US")
+				in
+				    Typed
+

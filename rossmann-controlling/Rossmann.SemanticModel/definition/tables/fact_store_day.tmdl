@@ -1,0 +1,80 @@
+table fact_store_day
+	lineageTag: facc873b-cc10-4efc-b66e-32b8efbb3e0c
+
+	column Store
+		dataType: int64
+		isHidden
+		lineageTag: 7bde82b8-0b16-4f27-a40d-b6503f4055c7
+		summarizeBy: none
+		sourceColumn: Store
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: fbd6594b-de3f-4765-84f4-535ad70cfcbc
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Sales
+		dataType: int64
+		lineageTag: c3770f2e-dc82-4ad9-9585-50f2f47d123a
+		summarizeBy: none
+		sourceColumn: Sales
+
+	column Customers
+		dataType: int64
+		lineageTag: 75efb678-9aa2-451a-80c5-20bcff4ae411
+		summarizeBy: none
+		sourceColumn: Customers
+
+	column Open
+		dataType: int64
+		lineageTag: 62ff9341-f718-4964-b0a3-da53fbeb17cd
+		summarizeBy: none
+		sourceColumn: Open
+
+	column Promo
+		dataType: int64
+		lineageTag: e95280d1-32fc-438a-9ba9-5994920d96c0
+		summarizeBy: none
+		sourceColumn: Promo
+
+	column PromoDay
+		dataType: string
+		lineageTag: 01d0e15f-1455-4553-8874-53926e4f6ba3
+		summarizeBy: none
+		sourceColumn: PromoDay
+
+	column StateHoliday
+		dataType: string
+		isHidden
+		lineageTag: ff2b748a-055b-47ab-b42f-86ff95b27966
+		summarizeBy: none
+		sourceColumn: StateHoliday
+
+	column Holiday
+		dataType: string
+		lineageTag: 4affddd7-7f20-4c4e-8599-dd0564bb1a40
+		summarizeBy: none
+		sourceColumn: Holiday
+
+	column SchoolHoliday
+		dataType: string
+		lineageTag: f1990cf6-5804-4b2f-a6c1-e1d7dd2c0093
+		summarizeBy: none
+		sourceColumn: SchoolHoliday
+
+	partition fact_store_day = m
+		mode: import
+		source =
+				let
+				    Csv = Csv.Document(File.Contents(DataFolder & "\fact_store_day.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"Store", Int64.Type}, {"Date", type date}, {"Sales", Int64.Type}, {"Customers", Int64.Type}, {"Open", Int64.Type}, {"Promo", Int64.Type}, {"PromoDay", type text}, {"StateHoliday", type text}, {"Holiday", type text}, {"SchoolHoliday", type text}}, "en-US")
+				in
+				    Typed
+

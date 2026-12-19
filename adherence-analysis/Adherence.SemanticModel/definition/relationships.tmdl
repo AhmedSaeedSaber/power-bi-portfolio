@@ -1,0 +1,16 @@
+relationship 90721033-ebb6-3938-e56c-ac9df3ec277b
+	fromColumn: fact_interval_status.AgentKey
+	toColumn: dim_agent.AgentKey
+
+relationship 300dcb81-e673-c020-dcad-9cd4ac39dd12
+	fromColumn: fact_interval_status.Date
+	toColumn: dim_date.Date
+
+relationship f6d173a8-0a49-db18-0b84-4b2e41661d9f
+	fromColumn: fact_interval_status.IntervalKey
+	toColumn: dim_interval.IntervalKey
+
+relationship fb925307-8574-5a82-a9b8-bb14d48753d4
+	fromColumn: fact_interval_status.ActualStatus
+	toColumn: dim_status.Status
+

@@ -1,0 +1,7 @@
+role 'Team Lead'
+	modelPermission: read
+
+	tablePermission dim_agent = LOWER ( dim_agent[LeadUPN] ) = LOWER ( USERPRINCIPALNAME () )
+
+	annotation PBI_Id = 6f5caa8453df48a49df83757b3f181ac
+

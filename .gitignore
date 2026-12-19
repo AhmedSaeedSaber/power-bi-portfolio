@@ -1,0 +1,4 @@
+**/.pbi/
+**/*.abf
+**/*.pbix
+olist-powerbi/data/*.csv

@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder","dim_date","fact_sales","dim_order","dim_product","dim_seller","dim_customer","data_quality","Metric","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_date
+ref table fact_sales
+ref table dim_order
+ref table dim_product
+ref table dim_seller
+ref table dim_customer
+ref table data_quality
+ref table Metric
+ref table _Measures
+
+ref role 'South East'
+
+ref cultureInfo en-US
+

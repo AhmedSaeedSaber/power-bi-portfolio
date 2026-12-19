@@ -1,0 +1,112 @@
+{
+  "engine": "SQLite",
+  "tables": {
+    "dim_date": 35,
+    "dim_agent": 72,
+    "dim_interval": 48,
+    "dim_status": 6,
+    "fact_interval_status": 32400
+  },
+  "results": {
+    "totals": [
+      {
+        "slots": 32400,
+        "agents": 72,
+        "scheduled": 972000,
+        "actual": 972000,
+        "paid": 864000,
+        "adhered": 836670,
+        "conformed": 869820,
+        "productive": 599520,
+        "idle": 81360,
+        "shrinkage": 183120
+      }
+    ],
+    "missing_keys": [
+      {
+        "missing": 0
+      }
+    ],
+    "minutes": [
+      {
+        "bad_rows": 0
+      }
+    ],
+    "teams": [
+      {
+        "team": "Harbor",
+        "adhered": 216120,
+        "scheduled": 243000
+      },
+      {
+        "team": "Juniper",
+        "adhered": 212850,
+        "scheduled": 243000
+      },
+      {
+        "team": "Maple",
+        "adhered": 206820,
+        "scheduled": 243000
+      },
+      {
+        "team": "Summit",
+        "adhered": 200880,
+        "scheduled": 243000
+      }
+    ],
+    "intervals": [
+      {
+        "interval": "13:00",
+        "adhered": 41310,
+        "scheduled": 54000
+      },
+      {
+        "interval": "12:00",
+        "adhered": 41550,
+        "scheduled": 54000
+      },
+      {
+        "interval": "12:30",
+        "adhered": 42480,
+        "scheduled": 54000
+      },
+      {
+        "interval": "08:00",
+        "adhered": 18630,
+        "scheduled": 21750
+      },
+      {
+        "interval": "14:00",
+        "adhered": 46650,
+        "scheduled": 54000
+      }
+    ],
+    "weeks": [
+      {
+        "week": "2026-10-05",
+        "adhered": 167550,
+        "scheduled": 194400
+      },
+      {
+        "week": "2026-10-12",
+        "adhered": 167520,
+        "scheduled": 194400
+      },
+      {
+        "week": "2026-10-19",
+        "adhered": 166620,
+        "scheduled": 194400
+      },
+      {
+        "week": "2026-10-26",
+        "adhered": 167370,
+        "scheduled": 194400
+      },
+      {
+        "week": "2026-11-02",
+        "adhered": 167610,
+        "scheduled": 194400
+      }
+    ]
+  }
+}

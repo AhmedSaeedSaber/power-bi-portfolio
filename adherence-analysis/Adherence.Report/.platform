@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Adherence"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "44a2eaa4-086b-4ded-b19e-beecb3e8afec"
+  }
+}

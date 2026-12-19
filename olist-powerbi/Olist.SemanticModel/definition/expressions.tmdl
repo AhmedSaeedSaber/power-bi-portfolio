@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\ahmed.saeed\Documents\Codex\2026-12-19\create-these-projects\outputs\olist-powerbi\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: fb86895c-42c7-44dd-9224-eba70483e468
+
+	annotation PBI_ResultType = Text
+

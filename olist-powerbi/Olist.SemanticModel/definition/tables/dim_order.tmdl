@@ -1,0 +1,151 @@
+table dim_order
+	lineageTag: b64af12d-ec71-4fc0-9a77-adca9ffac0d0
+
+	column OrderId
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: c75c2f93-a522-4536-91f8-0a7042aee506
+		summarizeBy: none
+		sourceColumn: OrderId
+
+	column CustomerKey
+		dataType: string
+		isHidden
+		lineageTag: ea0e2a0d-1a7e-4af5-ba64-6aac24d847b8
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column Customer
+		dataType: string
+		isHidden
+		lineageTag: 379d0f62-5beb-4813-b2b4-1df276d250b4
+		summarizeBy: none
+		sourceColumn: Customer
+
+	column OrderDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c0d1e542-aed1-4480-8749-a7921d54b991
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ApprovedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 677f6dd0-78e1-4075-be0d-23ccb6ab206a
+		summarizeBy: none
+		sourceColumn: ApprovedDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CarrierDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 343188a6-aaf2-4870-99ea-f5cd645ecbcf
+		summarizeBy: none
+		sourceColumn: CarrierDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DeliveredDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e0e4102d-b514-4538-9514-8874100f33ad
+		summarizeBy: none
+		sourceColumn: DeliveredDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EstimatedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: fe9ca5f6-6496-4430-9330-54e5bb106de4
+		summarizeBy: none
+		sourceColumn: EstimatedDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: 0e28a175-09a1-4519-8b6b-b32da86e1e0b
+		summarizeBy: none
+		sourceColumn: Status
+
+	column DeliveryDays
+		dataType: int64
+		lineageTag: ae252bf2-01d1-4501-bb61-7570addba647
+		summarizeBy: none
+		sourceColumn: DeliveryDays
+
+	column DeliveryBand
+		dataType: string
+		lineageTag: 1da2d4a8-822e-43e4-8cf7-3ed99e01c29f
+		summarizeBy: none
+		sourceColumn: DeliveryBand
+		sortByColumn: DeliveryBandSort
+
+	column DeliveryBandSort
+		dataType: int64
+		isHidden
+		lineageTag: 700b494d-cdb8-4ee1-b5ae-b9815c9be6f9
+		summarizeBy: none
+		sourceColumn: DeliveryBandSort
+
+	column DelayDays
+		dataType: int64
+		lineageTag: 206252ec-a88a-49b8-a29f-47f41fce93bf
+		summarizeBy: none
+		sourceColumn: DelayDays
+
+	column DelayBand
+		dataType: string
+		lineageTag: fdfc827b-2d74-4eca-a66a-180fbbd74ca0
+		summarizeBy: none
+		sourceColumn: DelayBand
+		sortByColumn: DelayBandSort
+
+	column DelayBandSort
+		dataType: int64
+		isHidden
+		lineageTag: 109e6f80-3047-474a-a7fd-5341f438b167
+		summarizeBy: none
+		sourceColumn: DelayBandSort
+
+	column IsLate
+		dataType: boolean
+		lineageTag: 3df01ced-6bfc-45e3-ae90-b39b85dfaa3e
+		summarizeBy: none
+		sourceColumn: IsLate
+
+	column ReviewScore
+		dataType: int64
+		lineageTag: a2f4714d-9d9e-4843-bdd8-44724306e092
+		summarizeBy: none
+		sourceColumn: ReviewScore
+
+	column CohortMonth
+		dataType: string
+		lineageTag: d602018b-af0c-44b7-b523-6db5dc6e0ea3
+		summarizeBy: none
+		sourceColumn: CohortMonth
+
+	column MonthsSinceFirst
+		dataType: int64
+		lineageTag: f9cc24bc-53fc-4199-a2cf-643b4aeb8dee
+		summarizeBy: none
+		sourceColumn: MonthsSinceFirst
+
+	partition dim_order = m
+		mode: import
+		source =
+				let
+				    Csv = Csv.Document(File.Contents(DataFolder & "\dim_order.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"OrderId", type text}, {"CustomerKey", type text}, {"Customer", type text}, {"OrderDate", type date}, {"ApprovedDate", type date}, {"CarrierDate", type date}, {"DeliveredDate", type date}, {"EstimatedDate", type date}, {"Status", type text}, {"DeliveryDays", Int64.Type}, {"DeliveryBand", type text}, {"DeliveryBandSort", Int64.Type}, {"DelayDays", Int64.Type}, {"DelayBand", type text}, {"DelayBandSort", Int64.Type}, {"IsLate", type logical}, {"ReviewScore", Int64.Type}, {"CohortMonth", type text}, {"MonthsSinceFirst", Int64.Type}}, "en-US")
+				in
+				    Typed
+

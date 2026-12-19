@@ -1,0 +1,27 @@
+table dim_status
+	lineageTag: 45f0f6f5-e1fd-44a3-8ca5-16685e8b1b41
+
+	column Status
+		dataType: string
+		isKey
+		lineageTag: d1cc0623-31ab-4e5b-809d-c3ee3678012e
+		summarizeBy: none
+		sourceColumn: Status
+
+	column StatusGroup
+		dataType: string
+		lineageTag: 356fe931-76a3-484d-ab79-268389393a7f
+		summarizeBy: none
+		sourceColumn: StatusGroup
+
+	partition dim_status = m
+		mode: import
+		source =
+				let
+				    Csv = Csv.Document(File.Contents(DataFolder & "\dim_status.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"Status", type text}, {"StatusGroup", type text}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,54 @@
+table fact_sales
+	lineageTag: 5a1c7a2e-8d4d-4799-b965-9cb2449a761a
+
+	column OrderId
+		dataType: string
+		isHidden
+		lineageTag: c8e67ff8-d453-4625-bb47-93c6c54ea618
+		summarizeBy: none
+		sourceColumn: OrderId
+
+	column ItemNumber
+		dataType: int64
+		isHidden
+		lineageTag: e3f182a0-1b25-4d9b-8304-d8651f668215
+		summarizeBy: none
+		sourceColumn: ItemNumber
+
+	column ProductId
+		dataType: string
+		isHidden
+		lineageTag: 44f48699-607e-499f-96a0-fbaf20d40aaf
+		summarizeBy: none
+		sourceColumn: ProductId
+
+	column SellerId
+		dataType: string
+		isHidden
+		lineageTag: c36aaaec-5d5d-4ebd-b6a3-7869278251d8
+		summarizeBy: none
+		sourceColumn: SellerId
+
+	column Price
+		dataType: decimal
+		lineageTag: a67f89df-dc46-408c-8c3d-cf86129b04b6
+		summarizeBy: none
+		sourceColumn: Price
+
+	column Freight
+		dataType: decimal
+		lineageTag: aff7ba82-f83c-466d-83e8-ee28342ec8d5
+		summarizeBy: none
+		sourceColumn: Freight
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Csv = Csv.Document(File.Contents(DataFolder & "\fact_sales.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"OrderId", type text}, {"ItemNumber", Int64.Type}, {"ProductId", type text}, {"SellerId", type text}, {"Price", Currency.Type}, {"Freight", Currency.Type}}, "en-US")
+				in
+				    Typed
+

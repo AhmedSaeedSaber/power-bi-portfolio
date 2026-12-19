@@ -1,0 +1,20 @@
+table dataset_info
+	lineageTag: 34c54d8c-81c0-4e57-b2ad-91e47e53e667
+
+	column Dataset
+		dataType: string
+		lineageTag: 23a15461-a618-422f-affa-cd2405355e09
+		summarizeBy: none
+		sourceColumn: Dataset
+
+	partition dataset_info = m
+		mode: import
+		source =
+				let
+				    Csv = Csv.Document(File.Contents(DataFolder & "\dataset_info.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"Dataset", type text}}, "en-US")
+				in
+				    Typed
+

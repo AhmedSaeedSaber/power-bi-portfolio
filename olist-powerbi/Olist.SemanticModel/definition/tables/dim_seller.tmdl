@@ -1,0 +1,34 @@
+table dim_seller
+	lineageTag: 88fa112b-b3a6-4351-8517-23d053fc5617
+
+	column SellerId
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: c4c226cd-497c-47ba-9f14-41d92869554a
+		summarizeBy: none
+		sourceColumn: SellerId
+
+	column Seller
+		dataType: string
+		lineageTag: e158fd09-977d-47f0-97c5-fafeda2e0d12
+		summarizeBy: none
+		sourceColumn: Seller
+
+	column SellerState
+		dataType: string
+		lineageTag: f31aa58e-ce1e-4069-9fc8-db5ddd40eb65
+		summarizeBy: none
+		sourceColumn: SellerState
+
+	partition dim_seller = m
+		mode: import
+		source =
+				let
+				    Csv = Csv.Document(File.Contents(DataFolder & "\dim_seller.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"SellerId", type text}, {"Seller", type text}, {"SellerState", type text}}, "en-US")
+				in
+				    Typed
+

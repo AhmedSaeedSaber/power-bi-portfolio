@@ -1,0 +1,41 @@
+table dim_agent
+	lineageTag: 3e7ed7c2-e12a-4093-a12d-9f159bc789ae
+
+	column AgentKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: b54a2150-adb8-43c2-8913-ef787b8b0f3c
+		summarizeBy: none
+		sourceColumn: AgentKey
+
+	column Agent
+		dataType: string
+		lineageTag: 5296bc5f-28ad-44c1-946e-80def4e43369
+		summarizeBy: none
+		sourceColumn: Agent
+
+	column Team
+		dataType: string
+		lineageTag: e081225d-f5f6-4ed4-bc3e-84446a1490d5
+		summarizeBy: none
+		sourceColumn: Team
+
+	column LeadUPN
+		dataType: string
+		isHidden
+		lineageTag: 8c580f2e-59ac-475a-885b-55ac5828b1df
+		summarizeBy: none
+		sourceColumn: LeadUPN
+
+	partition dim_agent = m
+		mode: import
+		source =
+				let
+				    Csv = Csv.Document(File.Contents(DataFolder & "\dim_agent.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"AgentKey", Int64.Type}, {"Agent", type text}, {"Team", type text}, {"LeadUPN", type text}}, "en-US")
+				in
+				    Typed
+

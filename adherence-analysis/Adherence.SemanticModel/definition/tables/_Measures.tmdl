@@ -1,0 +1,103 @@
+table _Measures
+	lineageTag: 66b9fdd5-ed46-4a57-a7af-1c93d25e7dd4
+
+	measure 'Scheduled Minutes' = SUM ( fact_interval_status[ScheduledMinutes] )
+		formatString: #,0
+		displayFolder: Minutes
+		lineageTag: 6acbc141-31db-4845-9b54-03f01f195c3d
+
+	measure 'Actual Minutes' = SUM ( fact_interval_status[ActualMinutes] )
+		formatString: #,0
+		displayFolder: Minutes
+		lineageTag: d9daad14-15a0-45a5-a059-40895c5999aa
+
+	measure 'Paid Minutes' = SUM ( fact_interval_status[PaidMinutes] )
+		formatString: #,0
+		displayFolder: Minutes
+		lineageTag: 7343fb2d-7a05-441a-bd0f-050d3b42514f
+
+	measure 'Adhered Minutes' = SUM ( fact_interval_status[AdheredMinutes] )
+		formatString: #,0
+		displayFolder: Minutes
+		lineageTag: 5afed5b8-ee2a-4151-a88f-9c6ccad4db85
+
+	measure 'Conformed Minutes' = SUM ( fact_interval_status[ConformedMinutes] )
+		formatString: #,0
+		displayFolder: Minutes
+		lineageTag: ee8f3558-554d-44c8-a18f-ae8cae4452b8
+
+	measure 'Productive Minutes' = SUM ( fact_interval_status[ProductiveMinutes] )
+		formatString: #,0
+		displayFolder: Minutes
+		lineageTag: fce0f5ed-7025-4fa2-9ac9-ac07dd7a2288
+
+	measure 'Idle Minutes' = SUM ( fact_interval_status[IdleMinutes] )
+		formatString: #,0
+		displayFolder: Minutes
+		lineageTag: d3c771dc-c09c-4880-b430-114aac72d1f3
+
+	measure 'Shrinkage Minutes' = SUM ( fact_interval_status[ShrinkageMinutes] )
+		formatString: #,0
+		displayFolder: Minutes
+		lineageTag: fa34f940-ccc2-4e55-9f51-828542b62c0c
+
+	measure 'Adherence %' = DIVIDE ( [Adhered Minutes], [Scheduled Minutes] )
+		formatString: 0.0%
+		displayFolder: Overview
+		lineageTag: 4c9fb993-04b6-457c-b0aa-ddbfab4b1a7d
+
+	measure 'Conformance %' = DIVIDE ( [Conformed Minutes], [Scheduled Minutes] )
+		formatString: 0.0%
+		displayFolder: Overview
+		lineageTag: c7703936-71aa-4c95-b7bd-447caae3869c
+
+	measure 'Shrinkage %' = DIVIDE ( [Shrinkage Minutes], [Paid Minutes] )
+		formatString: 0.0%
+		displayFolder: Overview
+		lineageTag: 20e22b4f-1be7-4a08-a5cc-ee8a2db9d96e
+
+	measure 'Idle %' = DIVIDE ( [Idle Minutes], [Paid Minutes] )
+		formatString: 0.0%
+		displayFolder: Overview
+		lineageTag: 44b0d163-5293-4426-8495-f70c1060ab72
+
+	measure 'Occupancy %' = DIVIDE ( [Productive Minutes], [Paid Minutes] )
+		formatString: 0.0%
+		displayFolder: Overview
+		lineageTag: 9a4175f8-6b5e-492f-a92d-7586d9b04e45
+
+	measure 'Adherence Target' = 0.90
+		formatString: 0.0%
+		displayFolder: Overview
+		lineageTag: 43a65381-8a3d-418e-a7c9-051d2cc109e5
+
+	measure 'Adherence Delta' = IF ( NOT ISBLANK ( [Adherence %] ), [Adherence %] - [Adherence Target] )
+		formatString: 0.0%
+		displayFolder: Overview
+		lineageTag: e3583ca8-1ded-4fed-825b-27ba00d0a05b
+
+	measure 'Agents Below Target' = COUNTROWS ( FILTER ( VALUES ( dim_agent[Agent] ), NOT ISBLANK ( [Adherence %] ) && [Adherence %] < [Adherence Target] ) )
+		formatString: #,0
+		displayFolder: Overview
+		lineageTag: 63546b4b-9118-47dc-a3ca-300958bc74ea
+
+	measure 'Adherence Color' = IF ( ISBLANK ( [Adherence %] ), "#F2F5F4", IF ( [Adherence %] < [Adherence Target], "#F3D9D2", "#C7E7DF" ) )
+		displayFolder: Overview
+		lineageTag: 96f8aba2-9e9b-4c8b-96d2-7ca5e98aa816
+
+	measure 'Worst Five Adherence' = IF ( NOT ISBLANK ( [Adherence %] ) && RANKX ( FILTER ( ALLSELECTED ( dim_interval[Interval] ), NOT ISBLANK ( [Adherence %] ) ), [Adherence %], , ASC, DENSE ) <= 5, [Adherence %] )
+		formatString: 0.0%
+		displayFolder: Overview
+		lineageTag: 4953dbf3-da3a-4a4b-a2fe-f8247aba3a86
+
+	column Anchor
+		dataType: int64
+		isHidden
+		lineageTag: 335aefb6-9a2b-4b0b-9275-d66d4597aa83
+		summarizeBy: none
+		sourceColumn: Anchor
+
+	partition _Measures = m
+		mode: import
+		source = Table.TransformColumnTypes(#table({"Anchor"}, {{1}}), {{"Anchor", Int64.Type}})
+

@@ -1,0 +1,20 @@
+relationship 5086b1db-15ac-21d4-d2f3-216182a225b8
+	fromColumn: fact_store_day.Date
+	toColumn: dim_date.Date
+
+relationship e462cb43-a2e3-79cb-82be-3258e4c8df3b
+	fromColumn: fact_store_day.Store
+	toColumn: dim_store.Store
+
+relationship 8d2b2dcd-a530-672b-6396-44b9bf00e8d4
+	fromColumn: dim_date.MonthKey
+	toColumn: dim_month.MonthKey
+
+relationship 8644d653-236a-417a-2a21-526b6bb77d93
+	fromColumn: plan.MonthKey
+	toColumn: dim_month.MonthKey
+
+relationship d5396b29-e5e5-4211-91f0-259de91f181c
+	fromColumn: plan.Store
+	toColumn: dim_store.Store
+
