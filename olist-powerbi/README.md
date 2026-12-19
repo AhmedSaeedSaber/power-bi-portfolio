@@ -1,16 +1,16 @@
 # Olist e-commerce
 
-Where does marketplace growth come from, how many buyers return, and how do delivery delays relate to ratings?
+I wanted to know where growth on this marketplace came from, how many buyers came back, and what a late delivery does to a rating.
 
-## Findings
+## What the data said
 
-- The in-scope 98,205 item-bearing orders generated R$13,496,408.43 in item revenue at R$137.43 per order.
-- 3.0% of 94,989 distinct buyers placed at least two orders in the dataset.
-- 93.2% of measured deliveries arrived by the estimate. Among delivered orders with a rating, those at least eight calendar days late averaged 1.70 out of 5 versus 4.29 for orders that arrived on time or early.
+The 98,205 item-bearing orders in scope brought in R$13,496,408.43 of item revenue, which is R$137.43 an order. Repeat buying is rare: 3.0% of the 94,989 distinct buyers placed more than one order.
 
-## Recommendation
+Delivery promises mostly hold. 93.2% of measured deliveries arrived by the estimate. When they slip, the rating falls hard. Among delivered orders with a rating, the ones eight or more days late averaged 1.70 out of 5. Orders that arrived on time or early averaged 4.29.
 
-The marketplace operations lead should start with Health & Beauty, the largest category by item revenue, and use seller drillthrough to identify where late deliveries cluster. Check seller order volume, buyer state and the availability of promised dates before changing delivery promises or targeting an individual seller.
+## What I would do next
+
+Start with Health and Beauty, the biggest category by item revenue, and drill into sellers from there to see where the late deliveries cluster. Before changing a delivery promise or going after one seller, I would check order volume, buyer state and whether the promised dates were realistic in the first place.
 
 ![Marketplace snapshot](screenshots/snapshot-1.png)
 

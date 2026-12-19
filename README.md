@@ -1,6 +1,8 @@
 # Ahmed Saeed | Power BI portfolio
 
-I build operational and commercial reporting that helps teams decide what to investigate and what to change. Three of these projects prepare data, model it in Power BI, reconcile measures in PostgreSQL and turn the results into recommendations for a business owner. The fourth is a scheduled data pipeline: a public API into a warehouse, dbt models with tests, and a report generated from the models.
+I build operational and commercial reporting, mostly so that somebody can decide what to look at next. Three of these projects take public data, model it in Power BI, check the measures in PostgreSQL and end with a recommendation. The fourth is a scheduled pipeline: a public API into a warehouse, dbt models with tests, and a report generated from the models.
+
+I built all four on my own time. No employer data is in any of them.
 
 | Project | Business question | Stack |
 |---|---|---|
@@ -11,7 +13,7 @@ I build operational and commercial reporting that helps teams decide what to inv
 
 ## What is in each project
 
-The three Power BI projects each include an editable PBIP, prepared local data and its preparation script, SQL load and reconciliation scripts, validation results, and a PDF snapshot with two PNG previews. The pipeline project includes its extraction scripts, dbt project and tests, a generated HTML and PDF report, and an independent validation script. The prepared CSVs and import caches are excluded from version control. The GitHub Actions workflows build synthetic inputs to exercise the same SQL scripts on PostgreSQL 18, and run the pipeline end to end on every push.
+Each Power BI project ships the editable PBIP, the script that prepares its local data, the SQL that loads and reconciles it, the validation results and a PDF snapshot with two PNG previews. The pipeline project ships its extraction scripts, the dbt project and tests, a generated HTML and PDF report, and a separate script that recomputes the numbers without dbt. Prepared CSVs and import caches stay out of version control. GitHub Actions builds synthetic inputs to exercise the SQL on PostgreSQL 18, and runs the pipeline on every push.
 
 ## Attribution and licence
 

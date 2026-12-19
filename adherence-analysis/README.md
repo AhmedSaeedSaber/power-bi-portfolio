@@ -4,17 +4,17 @@
 
 The intervals are synthetic. They are modelled on the adherence reporting I build and maintain at work — scheduled versus actual status, paid and unpaid time, shrinkage and occupancy — with no employer data used or reproduced. It is here so the model and the measures can be read and tested without exposing a real operation.
 
-Which teams, agents and half-hour intervals have the largest gaps between planned coverage and actual activity?
+Which teams, agents and half-hour intervals have the biggest gap between what was planned and what actually happened?
 
-## Findings from the generated scenario
+## What the scenario showed
 
-- The package has 32,400 scheduled intervals for 72 simulated agents across four teams.
-- Overall adherence was 86.1%, against a 90% target. Conformance was 89.5%.
-- 13:00 was the lowest-performing interval at 76.5%. Paid minutes reconcile to productive, idle and shrinkage minutes.
+The package holds 32,400 scheduled intervals for 72 simulated agents across four teams.
 
-## Recommendation
+Adherence came out at 86.1% against a 90% target, and conformance at 89.5%. The worst interval of the day was 13:00, at 76.5%. Paid minutes reconcile to productive, idle and shrinkage minutes, which is the check I would want before trusting any of the rest.
 
-The workforce management lead should review Summit’s 13:00 interval first. Its adherence was 72.7% in the simulation. Ask the team supervisor to check break and coaching overlaps, then pilot moving one flexible activity away from 13:00 and compare adherence and phone coverage the following week.
+## What I would do next
+
+Start with Summit at 13:00. Adherence there was 72.7% in the simulation. I would ask the supervisor to look at break and coaching overlaps before changing anything, then pilot moving one flexible activity out of that half hour and compare adherence and phone coverage the following week.
 
 ![Daily adherence snapshot](screenshots/snapshot-1.png)
 

@@ -1,18 +1,20 @@
 # Rossmann store controlling
 
-Which stores carry the chain, how do observable sales differ on promo days and holidays, and which stores are furthest off plan?
+Which stores carry the chain, what do promo days and holidays do to sales, and which stores are furthest off plan?
 
-The report uses the official Rossmann Store Sales competition observations. The input CSVs were retrieved from the fast.ai teaching archive. [Source and competition licence](data/README.md)
+This is the official Rossmann Store Sales competition data. I took the CSVs from the fast.ai teaching archive. [Source and competition licence](data/README.md)
 
-## Findings
+## What the data said
 
-- 1,115 stores have 1,017,209 observations from 1 January 2013 through 31 July 2015. Recorded sales total €5,873,180,623.
-- Open promo days averaged €8,228.28 in sales. Regular open days averaged €5,929.41. The observed difference was 38.8%.
-- Across 7,625 comparable store-months, actual sales were €1,356,384,650.00 against a modeled plan of €1,417,905,334.80. The shortfall was €61,520,684.80, or 4.3%.
+1,115 stores, 1,017,209 daily observations, 1 January 2013 to 31 July 2015. Recorded sales come to €5,873,180,623.
 
-## Recommendation
+Promo days are the loudest thing in the file. Open promo days averaged €8,228.28. Regular open days averaged €5,929.41. That is a 38.8% difference, before anyone adjusts for the fact that promos are not handed out at random.
 
-Retail controlling should review stores 817, 169 and 91 first, starting with the reported €509,008.96 shortfall at store 817. Confirm opening days, promotion timing and any local disruptions with the regional managers before acting, since the 8% growth target is a scenario assumption.
+Against plan, 7,625 comparable store-months produced €1,356,384,650.00 of actual sales and €1,417,905,334.80 of modelled plan. Short by €61,520,684.80, or 4.3%.
+
+## What I would do next
+
+Retail controlling should look at stores 817, 169 and 91 first, starting with the €509,008.96 shortfall at 817. Before anyone acts on that, I would confirm opening days, promotion timing and any local disruption with the regional managers. The 8% growth target is a scenario I set, not something the business gave me.
 
 ![Controlling snapshot](screenshots/snapshot-1.png)
 
@@ -26,10 +28,10 @@ Retail controlling should review stores 817, 169 and 91 first, starting with the
 
 ## Assumptions
 
-- **Grain and dates.** Daily sales use the 1 January 2013 to 31 July 2015 training period and join to store and date dimensions. The test period is excluded. The plan joins to the store and month dimensions.
-- **Plan assumption.** The January–July 2015 plan is the corresponding 2014 store-month multiplied by 1.08. The 8% growth rate is a scenario assumption in [assumptions.json](tools/assumptions.json). Both years must have a complete set of dated observations for the store-month. Variance is comparable actual minus plan. Variance percent divides that difference by plan.
-- **Open-day metrics.** Sales per open day divides recorded open-day sales by the number of observed open store-days. Closed observations and missing days stay distinct. Promo uplift compares open promo and regular days, using regular-day sales per open day as the denominator.
-- **Holiday scope.** State-holiday uplift compares open state-holiday days with open non-state-holiday days. School holidays are shown separately. Store mix, weekday and seasonal effects can explain part of these descriptive comparisons.
+- Daily sales run from 1 January 2013 to 31 July 2015 and join to the store and date dimensions. The test period is out. The plan joins to store and month.
+- The 2015 plan is the same store-month in 2014 multiplied by 1.08. That 8% is my scenario, kept in [assumptions.json](tools/assumptions.json). Both years need a complete set of dated observations before the month counts. Variance is actual minus plan, and the percentage divides that by plan.
+- Sales per open day divides recorded open-day sales by the number of open store-days I actually observed. Closed days and missing days stay separate, because they mean different things. Promo uplift compares open promo days with open regular days and uses regular-day sales per open day as the denominator.
+- State-holiday uplift compares open state-holiday days with open days that are not state holidays. School holidays are on their own. Store mix, weekday and season can explain part of any of these comparisons, which is why I call them descriptive.
 
 | Page | Decision it supports |
 |---|---|
