@@ -2,3 +2,10 @@
 **/*.abf
 **/.pbi/
 /.portfolio-work/
+alexandria-air-quality/data/warehouse/
+alexandria-air-quality/data/raw/*.csv
+alexandria-air-quality/transform/target/
+alexandria-air-quality/transform/logs/
+**/__pycache__/
+.venv/
+alexandria-air-quality/transform/.user.yml

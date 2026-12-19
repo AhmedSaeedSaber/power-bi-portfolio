@@ -1,0 +1,14 @@
+{
+  "generated_at_utc": "2026-12-19 19:27 UTC",
+  "window": [
+    "2025-12-01",
+    "2026-11-30"
+  ],
+  "hourly_rows": 8760,
+  "local_days": 365,
+  "pm2_5_annual_mean": 15.653,
+  "pm10_annual_mean": 33.551,
+  "days_over_pm25_guideline": 120,
+  "dust_days": 45,
+  "dust_episodes": 41
+}

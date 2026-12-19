@@ -1,0 +1,28 @@
+name: alexandria_air_quality
+version: '1.0.0'
+config-version: 2
+profile: alexandria_air_quality
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  alexandria_air_quality:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+vars:
+  # The committed snapshot is the default window. A scheduled run can move it forward:
+  #   AQ_WINDOW_START=2025-12-19 AQ_WINDOW_END=2026-12-18 python pipeline.py --all --fetch
+  window_start: "{{ env_var('AQ_WINDOW_START', '2025-12-01') }}"
+  window_end: "{{ env_var('AQ_WINDOW_END', '2026-11-30') }}"
+  local_timezone: 'Africa/Cairo'
+  pm25_24h_guideline: 15
+  pm10_24h_guideline: 45
+  dust_threshold: 50

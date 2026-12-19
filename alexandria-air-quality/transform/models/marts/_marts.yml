@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: fct_hourly_air_quality
+    description: One row per hour in the analysis window, with local time, pollutant concentrations, dust and wind flags.
+    columns:
+      - name: observed_at_utc
+        description: Hour the observation applies to, UTC.
+        data_tests:
+          - not_null
+          - unique
+      - name: local_date
+        description: Calendar date in Africa/Cairo.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('mart_daily_air_quality')
+                field: local_date
+      - name: local_hour
+        description: Hour of day in Africa/Cairo, 0-23.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+      - name: pm2_5_ugm3
+        data_tests:
+          - not_null
+      - name: european_aqi_band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Good', 'Fair', 'Moderate', 'Poor', 'Very poor', 'Extremely poor']
+      - name: wind_sector
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW', 'unknown']
+
+  - name: mart_daily_air_quality
+    description: One row per local calendar day, with daily means, guideline breaches and dust flags.
+    columns:
+      - name: local_date
+        description: Calendar date in Africa/Cairo.
+        data_tests:
+          - not_null
+          - unique
+      - name: hours_observed
+        description: Hours present for that local day. 23 and 25 occur on the two daylight-saving transition days.
+        data_tests:
+          - not_null
+      - name: dust_class
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['dust event', 'dust-influenced', 'no dust signal']
+
+  - name: mart_hour_of_day
+    description: One row per local hour of day, averaged across the whole window.
+    columns:
+      - name: local_hour
+        data_tests:
+          - not_null
+          - unique
+
+  - name: mart_monthly_air_quality
+    description: One row per calendar month.
+    columns:
+      - name: month
+        data_tests:
+          - not_null
+          - unique
+
+  - name: mart_dust_episodes
+    description: Contiguous runs of hours where modelled dust is at or above the threshold, with duration and peak values.
+    columns:
+      - name: episode_id
+        data_tests:
+          - not_null
+          - unique
+      - name: duration_hours
+        data_tests:
+          - not_null

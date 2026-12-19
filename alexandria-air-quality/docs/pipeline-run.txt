@@ -1,0 +1,134 @@
+$ python3 warehouse/load_duckdb.py
+raw.air_quality_hourly: 8784 hourly rows (0 duplicate rows dropped)
+raw.weather_hourly: 8784 hourly rows (0 duplicate rows dropped)
+warehouse: data/warehouse/air_quality.duckdb
+$ python3 warehouse/export_csv.py
+data/raw/air_quality_hourly.csv: 8784 rows
+data/raw/weather_hourly.csv: 8784 rows
+$ dbt build --profiles-dir transform --project-dir transform
+19:27:19  Running with dbt=1.12.8
+19:27:20  Registered adapter: duckdb=1.11.1
+19:27:20  Found 8 models, 33 data tests, 2 sources, 514 macros
+19:27:20  
+19:27:20  Concurrency: 4 threads (target='dev')
+19:27:20  
+19:27:20  1 of 41 START test source_not_null_raw_air_quality_hourly_observed_at_utc ...... [RUN]
+19:27:20  2 of 41 START test source_not_null_raw_air_quality_hourly_pm10 ................. [RUN]
+19:27:20  3 of 41 START test source_not_null_raw_air_quality_hourly_pm2_5 ................ [RUN]
+19:27:20  4 of 41 START test source_not_null_raw_weather_hourly_observed_at_utc .......... [RUN]
+19:27:20  3 of 41 PASS source_not_null_raw_air_quality_hourly_pm2_5 ...................... [PASS in 0.09s]
+19:27:20  1 of 41 PASS source_not_null_raw_air_quality_hourly_observed_at_utc ............ [PASS in 0.12s]
+19:27:20  4 of 41 PASS source_not_null_raw_weather_hourly_observed_at_utc ................ [PASS in 0.10s]
+19:27:20  5 of 41 START test source_unique_raw_air_quality_hourly_observed_at_utc ........ [RUN]
+19:27:20  2 of 41 PASS source_not_null_raw_air_quality_hourly_pm10 ....................... [PASS in 0.12s]
+19:27:20  6 of 41 START test source_unique_raw_weather_hourly_observed_at_utc ............ [RUN]
+19:27:20  6 of 41 PASS source_unique_raw_weather_hourly_observed_at_utc .................. [PASS in 0.03s]
+19:27:20  5 of 41 PASS source_unique_raw_air_quality_hourly_observed_at_utc .............. [PASS in 0.04s]
+19:27:20  7 of 41 START sql view model analytics.stg_weather_hourly ...................... [RUN]
+19:27:20  8 of 41 START sql view model analytics.stg_air_quality_hourly .................. [RUN]
+19:27:21  7 of 41 OK created sql view model analytics.stg_weather_hourly ................. [OK in 0.11s]
+19:27:21  8 of 41 OK created sql view model analytics.stg_air_quality_hourly ............. [OK in 0.11s]
+19:27:21  9 of 41 START sql view model analytics.int_hourly_conditions ................... [RUN]
+19:27:21  9 of 41 OK created sql view model analytics.int_hourly_conditions .............. [OK in 0.02s]
+19:27:21  10 of 41 START sql table model analytics.fct_hourly_air_quality ................ [RUN]
+19:27:21  10 of 41 OK created sql table model analytics.fct_hourly_air_quality ........... [OK in 0.16s]
+19:27:21  11 of 41 START test accepted_values_fct_hourly_air_quality_european_aqi_band__Good__Fair__Moderate__Poor__Very_poor__Extremely_poor  [RUN]
+19:27:21  12 of 41 START test accepted_values_fct_hourly_air_quality_local_hour__0__1__2__3__4__5__6__7__8__9__10__11__12__13__14__15__16__17__18__19__20__21__22__23  [RUN]
+19:27:21  13 of 41 START test accepted_values_fct_hourly_air_quality_wind_sector__N__NE__E__SE__S__SW__W__NW__unknown  [RUN]
+19:27:21  14 of 41 START test assert_local_hour_matches_offset ........................... [RUN]
+19:27:21  12 of 41 PASS accepted_values_fct_hourly_air_quality_local_hour__0__1__2__3__4__5__6__7__8__9__10__11__12__13__14__15__16__17__18__19__20__21__22__23  [PASS in 0.11s]
+19:27:21  14 of 41 PASS assert_local_hour_matches_offset ................................. [PASS in 0.10s]
+19:27:21  15 of 41 START test assert_no_negative_or_missing_weather ...................... [RUN]
+19:27:21  11 of 41 PASS accepted_values_fct_hourly_air_quality_european_aqi_band__Good__Fair__Moderate__Poor__Very_poor__Extremely_poor  [PASS in 0.12s]
+19:27:21  16 of 41 START test assert_window_is_complete .................................. [RUN]
+19:27:21  17 of 41 START test not_null_fct_hourly_air_quality_local_date ................. [RUN]
+19:27:21  13 of 41 PASS accepted_values_fct_hourly_air_quality_wind_sector__N__NE__E__SE__S__SW__W__NW__unknown  [PASS in 0.12s]
+19:27:21  18 of 41 START test not_null_fct_hourly_air_quality_local_hour ................. [RUN]
+19:27:21  15 of 41 PASS assert_no_negative_or_missing_weather ............................ [PASS in 0.05s]
+19:27:21  16 of 41 PASS assert_window_is_complete ........................................ [PASS in 0.05s]
+19:27:21  19 of 41 START test not_null_fct_hourly_air_quality_observed_at_utc ............ [RUN]
+19:27:21  20 of 41 START test not_null_fct_hourly_air_quality_pm2_5_ugm3 ................. [RUN]
+19:27:21  17 of 41 PASS not_null_fct_hourly_air_quality_local_date ....................... [PASS in 0.07s]
+19:27:21  18 of 41 PASS not_null_fct_hourly_air_quality_local_hour ....................... [PASS in 0.06s]
+19:27:21  21 of 41 START test unique_fct_hourly_air_quality_observed_at_utc .............. [RUN]
+19:27:21  19 of 41 PASS not_null_fct_hourly_air_quality_observed_at_utc .................. [PASS in 0.05s]
+19:27:21  20 of 41 PASS not_null_fct_hourly_air_quality_pm2_5_ugm3 ....................... [PASS in 0.05s]
+19:27:21  21 of 41 PASS unique_fct_hourly_air_quality_observed_at_utc .................... [PASS in 0.03s]
+19:27:21  22 of 41 START sql table model analytics.mart_daily_air_quality ................ [RUN]
+19:27:21  23 of 41 START sql table model analytics.mart_dust_episodes .................... [RUN]
+19:27:21  24 of 41 START sql table model analytics.mart_hour_of_day ...................... [RUN]
+19:27:21  23 of 41 OK created sql table model analytics.mart_dust_episodes ............... [OK in 0.07s]
+19:27:21  24 of 41 OK created sql table model analytics.mart_hour_of_day ................. [OK in 0.08s]
+19:27:21  26 of 41 START test not_null_mart_dust_episodes_duration_hours ................. [RUN]
+19:27:21  25 of 41 START test assert_dust_episodes_cover_every_dust_hour ................. [RUN]
+19:27:21  22 of 41 OK created sql table model analytics.mart_daily_air_quality ........... [OK in 0.08s]
+19:27:21  27 of 41 START test not_null_mart_dust_episodes_episode_id ..................... [RUN]
+19:27:21  28 of 41 START test unique_mart_dust_episodes_episode_id ....................... [RUN]
+19:27:21  26 of 41 PASS not_null_mart_dust_episodes_duration_hours ....................... [PASS in 0.06s]
+19:27:21  27 of 41 PASS not_null_mart_dust_episodes_episode_id ........................... [PASS in 0.05s]
+19:27:21  25 of 41 PASS assert_dust_episodes_cover_every_dust_hour ....................... [PASS in 0.06s]
+19:27:21  29 of 41 START test not_null_mart_hour_of_day_local_hour ....................... [RUN]
+19:27:21  30 of 41 START test unique_mart_hour_of_day_local_hour ......................... [RUN]
+19:27:21  31 of 41 START test accepted_values_mart_daily_air_quality_dust_class__dust_event__dust_influenced__no_dust_signal  [RUN]
+19:27:21  28 of 41 PASS unique_mart_dust_episodes_episode_id ............................. [PASS in 0.06s]
+19:27:21  32 of 41 START test assert_daily_reconciles_to_hourly .......................... [RUN]
+19:27:21  30 of 41 PASS unique_mart_hour_of_day_local_hour ............................... [PASS in 0.07s]
+19:27:21  29 of 41 PASS not_null_mart_hour_of_day_local_hour ............................. [PASS in 0.07s]
+19:27:21  31 of 41 PASS accepted_values_mart_daily_air_quality_dust_class__dust_event__dust_influenced__no_dust_signal  [PASS in 0.06s]
+19:27:21  33 of 41 START test assert_dst_days_are_contiguous ............................. [RUN]
+19:27:21  34 of 41 START test assert_hours_per_local_day ................................. [RUN]
+19:27:21  35 of 41 START test not_null_mart_daily_air_quality_hours_observed ............. [RUN]
+19:27:21  32 of 41 PASS assert_daily_reconciles_to_hourly ................................ [PASS in 0.04s]
+19:27:21  36 of 41 START test not_null_mart_daily_air_quality_local_date ................. [RUN]
+19:27:21  34 of 41 PASS assert_hours_per_local_day ....................................... [PASS in 0.05s]
+19:27:21  35 of 41 PASS not_null_mart_daily_air_quality_hours_observed ................... [PASS in 0.05s]
+19:27:21  37 of 41 START test relationships_fct_hourly_air_quality_local_date__local_date__ref_mart_daily_air_quality_  [RUN]
+19:27:21  36 of 41 PASS not_null_mart_daily_air_quality_local_date ....................... [PASS in 0.04s]
+19:27:21  38 of 41 START test unique_mart_daily_air_quality_local_date ................... [RUN]
+19:27:21  33 of 41 PASS assert_dst_days_are_contiguous ................................... [PASS in 0.08s]
+19:27:21  38 of 41 PASS unique_mart_daily_air_quality_local_date ......................... [PASS in 0.03s]
+19:27:21  37 of 41 PASS relationships_fct_hourly_air_quality_local_date__local_date__ref_mart_daily_air_quality_  [PASS in 0.06s]
+19:27:21  39 of 41 START sql table model analytics.mart_monthly_air_quality .............. [RUN]
+19:27:21  39 of 41 OK created sql table model analytics.mart_monthly_air_quality ......... [OK in 0.02s]
+19:27:21  40 of 41 START test not_null_mart_monthly_air_quality_month .................... [RUN]
+19:27:21  41 of 41 START test unique_mart_monthly_air_quality_month ...................... [RUN]
+19:27:21  41 of 41 PASS unique_mart_monthly_air_quality_month ............................ [PASS in 0.03s]
+19:27:21  40 of 41 PASS not_null_mart_monthly_air_quality_month .......................... [PASS in 0.04s]
+19:27:21  
+19:27:21  Finished running 5 table models, 33 data tests, 3 view models in 0 hours 0 minutes and 1.26 seconds (1.26s).
+19:27:21  
+19:27:21  Completed successfully
+19:27:21  
+19:27:21  Done. PASS=41 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=41
+$ python3 report/build_report.py
+report: ./report/air-quality-report.html
+snapshot: ./screenshots/snapshot-1.png
+snapshot: ./screenshots/snapshot-2.png
+pdf: ./docs/air-quality-report.pdf (148659 bytes)
+summary: ./report/report-summary.json
+$ python3 tools/validate.py
+{
+  "status": "pass",
+  "structural_checks": {
+    "duplicate_timestamps": 0,
+    "missing_weather": 0,
+    "negative_values": 0,
+    "days_off_24": [
+      "2026-04-24",
+      "2026-10-29"
+    ]
+  }
+}
+hours: csv=8760 dbt=8760 match=True
+local_days: csv=365 dbt=365 match=True
+hours_over_pm25_guideline: csv=2836 dbt=2836 match=True
+days_over_pm25_guideline: csv=120 dbt=120 match=True
+days_over_pm10_guideline: csv=50 dbt=50 match=True
+dust_hours: csv=561 dbt=561 match=True
+dust_days: csv=45 dbt=45 match=True
+dust_episodes: csv=41 dbt=41 match=True
+dust_episode_hours: csv=561 dbt=561 match=True
+worst_day: csv=2026-01-07 dbt=2026-01-07 match=True
+pm25_mean: csv=15.653196 dbt=15.653196 match=True
+pm10_mean: csv=33.551107 dbt=33.551107 match=True
+pipeline complete

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { olist, writeCsv } from '../../olist-powerbi/tools/prepare.mjs';
 import { rossmann } from '../../rossmann-controlling/tools/prepare.mjs';
 import { adherence } from '../../adherence-analysis/tools/prepare.mjs';
+import { airQuality } from '../../alexandria-air-quality/tools/prepare.mjs';
 
 const output = path.resolve(process.argv[2] ?? '.');
 const source = fs.mkdtempSync(path.join(os.tmpdir(), 'olist-ci-'));
@@ -38,3 +39,4 @@ make('product_category_name_translation', ['product_category_name', 'product_cat
 olist(source, path.join(output, 'olist-powerbi', 'data'));
 rossmann(null, path.join(output, 'rossmann-controlling', 'data'));
 adherence(path.join(output, 'adherence-analysis', 'data'));
+airQuality(output);
