@@ -1,57 +1,59 @@
-name: reconcile
+name: Reconcile portfolio data
 
 on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
-  sql-reconcile:
+  reconcile:
     runs-on: ubuntu-latest
     services:
       postgres:
         image: postgres:18
         env:
-          POSTGRES_USER: portfolio
-          POSTGRES_PASSWORD: portfolio
           POSTGRES_DB: portfolio_db
-        ports:
-          - 5432:5432
+          POSTGRES_USER: portfolio_ci
+          POSTGRES_PASSWORD: portfolio_ci
         options: >-
-          --health-cmd "pg_isready -U portfolio"
-          --health-interval 10s
+          --health-cmd "pg_isready -d portfolio_db -U portfolio_ci"
+          --health-interval 5s
           --health-timeout 5s
-          --health-retries 10
+          --health-retries 12
+        ports:
+          - 5432/tcp
     env:
-      PGHOST: localhost
-      PGUSER: portfolio
-      PGPASSWORD: portfolio
+      PGHOST: 127.0.0.1
+      PGPORT: ${{ job.services.postgres.ports[5432] }}
       PGDATABASE: portfolio_db
+      PGUSER: portfolio_ci
+      PGPASSWORD: portfolio_ci
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install psql
-        run: sudo apt-get update && sudo apt-get install -y postgresql-client
-
-      - name: Adherence — load and reconcile
-        working-directory: adherence-analysis
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Ensure a PostgreSQL client is installed
+        shell: bash
         run: |
-          psql -v ON_ERROR_STOP=1 -f sql/load.sql
-          psql -v ON_ERROR_STOP=1 -f sql/reconcile.sql
-
-      - name: Rossmann — load and reconcile
-        working-directory: rossmann-controlling
-        run: |
-          psql -v ON_ERROR_STOP=1 -f sql/load.sql
-          psql -v ON_ERROR_STOP=1 -f sql/reconcile.sql
-
-      - name: Olist — load and reconcile
-        working-directory: olist-powerbi
-        run: |
-          if ls data/*.csv >/dev/null 2>&1; then
-            psql -v ON_ERROR_STOP=1 -f sql/load.sql
-            psql -v ON_ERROR_STOP=1 -f sql/reconcile.sql
-          else
-            echo "Olist CSVs are not committed (third-party dataset). Rebuild them with:"
-            echo "  node tools/prepare.mjs olist \"<folder with the Kaggle CSVs>\" data"
-            echo "Skipping the Olist reconciliation in CI."
+          if ! command -v psql >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql-client
           fi
+      - name: Prepare synthetic reconciliation inputs
+        run: node .github/scripts/prepare-reconciliation.mjs
+      - name: Load and reconcile each project
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for load in */sql/load.sql; do
+            project=${load%/sql/load.sql}
+            [[ -f "$project/sql/reconcile.sql" ]] || continue
+            (
+              cd "$project"
+              psql -X -v ON_ERROR_STOP=1 -f sql/load.sql -f sql/reconcile.sql
+            )
+          done

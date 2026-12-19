@@ -1,4 +1,4 @@
-**/.pbi/
+**/data/*.csv
 **/*.abf
-**/*.pbix
-olist-powerbi/data/*.csv
+**/.pbi/
+/.portfolio-work/
