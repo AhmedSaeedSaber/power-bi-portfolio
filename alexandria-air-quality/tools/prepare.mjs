@@ -52,7 +52,7 @@ export function airQuality(out) {
     ]);
   }
 
-  const target = path.join(out, 'data', 'raw');
+  const target = path.join(out, 'alexandria-air-quality', 'data', 'raw');
   fs.mkdirSync(target, { recursive: true });
   fs.writeFileSync(
     path.join(target, 'air_quality_hourly.csv'),
