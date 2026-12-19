@@ -40,11 +40,11 @@
 <body>
 <main>
   <h1>When does Alexandria's air need an advisory?</h1>
-  <p class="lede">One year of hourly modelled air quality and weather for Alexandria, Egypt, loaded into a
-  DuckDB warehouse, modelled with dbt and tested on every build. The question: which days and hours should a
-  public-health advisory target, and how much of the load is Saharan dust rather than local traffic?</p>
+  <p class="lede">A year of hourly air quality and weather for Alexandria, from a public API into a DuckDB
+  warehouse, modelled with dbt and tested on every build. I wanted to know which days and hours deserve a
+  public advisory, and how much of it is desert dust instead of the traffic.</p>
   <p class="meta">Window 2025-12-01 to 2026-11-30 (Africa/Cairo) &middot; 8,760 hourly rows &middot;
-  365 local days &middot; report generated 2026-12-19 19:27 UTC from the dbt marts</p>
+  365 local days &middot; report generated 2026-12-19 19:58 UTC from the dbt marts</p>
 
   <div class="cards">
     <div class="card"><div class="value">15.65</div><div class="label">Annual mean PM2.5, µg/m³</div>
@@ -57,67 +57,68 @@
       <div class="note">Longest 60 hours, from 2026-01-31</div></div>
   </div>
 
-  <h2>What the year shows</h2>
-  <p>Alexandria sits above the WHO annual guideline for fine particulate matter all year, not only in the dust
-  season. Every one of the 365 days averaged more than 5 µg/m³, and 120 cleared the
-  24-hour guideline of 15. The daily cycle is smaller than the seasonal one: PM2.5 averages
-  17.2 µg/m³ at 08:00 and 13.6 at 17:00, and the
-  07:00-09:00 window runs 23% above 15:00-17:00.</p>
-  <p>Dust explains the extreme days, not the baseline. The 561 hours with modelled dust of
-  50 µg/m³ or more are 6.4% of the year. 84%
-  of them arrive on south, south-west or west winds, although those three sectors are only
-  28% of all hours, and the PM10-to-PM2.5 ratio in dust hours is 3.7 against
-  1.9 elsewhere. That is coarse desert dust rather than combustion. Days in a
-  dust event average 38.3 µg/m³, against
-  13.3 on days with no dust signal, and dust days account for
-  40 of the 120 guideline days.</p>
+  <h2>What the year says</h2>
+  <p>Alexandria is above the WHO annual guideline all year round, not only when the dust blows. All
+  365 days averaged more than 5 µg/m³ and 120 of them went past the 24-hour
+  guideline of 15. Within a day the swing is smaller than across the year. PM2.5 runs
+  17.2 µg/m³ at 08:00 and 13.6 at 17:00, so the
+  07:00-09:00 window sits 23% above 15:00-17:00.</p>
+  <p>Dust explains the extreme days, not the baseline. The 561 hours with modelled dust at or above
+  50 µg/m³ are 6.4% of the year, and 84%
+  of them come in on south, south-west or west winds. Those three sectors are only 28%
+  of all hours. The PM10 to PM2.5 ratio in dust hours is 3.7, against 1.9 the rest of the
+  time, which is coarse desert material rather than combustion. A dust event day averages
+  38.3 µg/m³; a day with no dust signal averages
+  13.3. Dust days are 40 of the 120 guideline days.</p>
 
   <figure><svg viewBox="0 0 760 250" role="img" class="chart"><line x1="54" y1="210.0" x2="746" y2="210.0" class="grid"/><text x="46" y="214.0" class="axis" text-anchor="end">0</text><line x1="54" y1="161.5" x2="746" y2="161.5" class="grid"/><text x="46" y="165.5" class="axis" text-anchor="end">8</text><line x1="54" y1="113.0" x2="746" y2="113.0" class="grid"/><text x="46" y="117.0" class="axis" text-anchor="end">16</text><line x1="54" y1="64.5" x2="746" y2="64.5" class="grid"/><text x="46" y="68.5" class="axis" text-anchor="end">24</text><line x1="54" y1="16.0" x2="746" y2="16.0" class="grid"/><text x="46" y="20.0" class="axis" text-anchor="end">32</text><rect x="65.0" y="132.0" width="16.1" height="78.0" fill="#2b6cb0"><title>2025-12 Mean PM2.5: 12.9</title></rect><rect x="82.8" y="155.4" width="16.1" height="54.6" fill="#c05621"><title>2025-12 Days over guideline: 9.0</title></rect><text x="82.8" y="225" class="axis" text-anchor="middle">2025-12</text><rect x="122.6" y="64.4" width="16.1" height="145.6" fill="#2b6cb0"><title>2026-01 Mean PM2.5: 24.0</title></rect><rect x="140.5" y="100.9" width="16.1" height="109.1" fill="#c05621"><title>2026-01 Days over guideline: 18.0</title></rect><text x="140.5" y="225" class="axis" text-anchor="middle">2026-01</text><rect x="180.3" y="68.5" width="16.1" height="141.5" fill="#2b6cb0"><title>2026-02 Mean PM2.5: 23.3</title></rect><rect x="198.2" y="125.1" width="16.1" height="84.9" fill="#c05621"><title>2026-02 Days over guideline: 14.0</title></rect><text x="198.2" y="225" class="axis" text-anchor="middle">2026-02</text><rect x="238.0" y="124.6" width="16.1" height="85.4" fill="#2b6cb0"><title>2026-03 Mean PM2.5: 14.1</title></rect><rect x="255.8" y="161.5" width="16.1" height="48.5" fill="#c05621"><title>2026-03 Days over guideline: 8.0</title></rect><text x="255.8" y="225" class="axis" text-anchor="middle">2026-03</text><rect x="295.6" y="74.9" width="16.1" height="135.1" fill="#2b6cb0"><title>2026-04 Mean PM2.5: 22.3</title></rect><rect x="313.5" y="119.1" width="16.1" height="90.9" fill="#c05621"><title>2026-04 Days over guideline: 15.0</title></rect><text x="313.5" y="225" class="axis" text-anchor="middle">2026-04</text><rect x="353.3" y="117.3" width="16.1" height="92.7" fill="#2b6cb0"><title>2026-05 Mean PM2.5: 15.3</title></rect><rect x="371.2" y="137.2" width="16.1" height="72.8" fill="#c05621"><title>2026-05 Days over guideline: 12.0</title></rect><text x="371.2" y="225" class="axis" text-anchor="middle">2026-05</text><rect x="411.0" y="127.2" width="16.1" height="82.8" fill="#2b6cb0"><title>2026-06 Mean PM2.5: 13.7</title></rect><rect x="428.8" y="167.6" width="16.1" height="42.4" fill="#c05621"><title>2026-06 Days over guideline: 7.0</title></rect><text x="428.8" y="225" class="axis" text-anchor="middle">2026-06</text><rect x="468.6" y="126.2" width="16.1" height="83.8" fill="#2b6cb0"><title>2026-07 Mean PM2.5: 13.8</title></rect><rect x="486.5" y="155.4" width="16.1" height="54.6" fill="#c05621"><title>2026-07 Days over guideline: 9.0</title></rect><text x="486.5" y="225" class="axis" text-anchor="middle">2026-07</text><rect x="526.3" y="117.8" width="16.1" height="92.2" fill="#2b6cb0"><title>2026-08 Mean PM2.5: 15.2</title></rect><rect x="544.2" y="131.2" width="16.1" height="78.8" fill="#c05621"><title>2026-08 Days over guideline: 13.0</title></rect><text x="544.2" y="225" class="axis" text-anchor="middle">2026-08</text><rect x="584.0" y="141.2" width="16.1" height="68.8" fill="#2b6cb0"><title>2026-09 Mean PM2.5: 11.3</title></rect><rect x="601.8" y="191.8" width="16.1" height="18.2" fill="#c05621"><title>2026-09 Days over guideline: 3.0</title></rect><text x="601.8" y="225" class="axis" text-anchor="middle">2026-09</text><rect x="641.6" y="148.2" width="16.1" height="61.8" fill="#2b6cb0"><title>2026-10 Mean PM2.5: 10.2</title></rect><rect x="659.5" y="185.8" width="16.1" height="24.2" fill="#c05621"><title>2026-10 Days over guideline: 4.0</title></rect><text x="659.5" y="225" class="axis" text-anchor="middle">2026-10</text><rect x="699.3" y="134.8" width="16.1" height="75.2" fill="#2b6cb0"><title>2026-11 Mean PM2.5: 12.4</title></rect><rect x="717.2" y="161.5" width="16.1" height="48.5" fill="#c05621"><title>2026-11 Days over guideline: 8.0</title></rect><text x="717.2" y="225" class="axis" text-anchor="middle">2026-11</text></svg>
-    <figcaption>Monthly mean PM2.5 (blue) and days above the 24-hour guideline (orange). January and February
-    carry the highest monthly means; June to October are the cleanest. Source: <code>mart_monthly_air_quality</code>.</figcaption>
+    <figcaption>Monthly mean PM2.5 in blue, days over the guideline in orange. January and February are the
+    heavy months. June to October are the clean ones. From <code>mart_monthly_air_quality</code>.</figcaption>
   </figure>
   <figure><svg viewBox="0 0 760 250" role="img" class="chart"><line x1="54" y1="210.0" x2="746" y2="210.0" class="grid"/><text x="46" y="214.0" class="axis" text-anchor="end">0</text><line x1="54" y1="161.5" x2="746" y2="161.5" class="grid"/><text x="46" y="165.5" class="axis" text-anchor="end">5</text><line x1="54" y1="113.0" x2="746" y2="113.0" class="grid"/><text x="46" y="117.0" class="axis" text-anchor="end">10</text><line x1="54" y1="64.5" x2="746" y2="64.5" class="grid"/><text x="46" y="68.5" class="axis" text-anchor="end">15</text><line x1="54" y1="16.0" x2="746" y2="16.0" class="grid"/><text x="46" y="20.0" class="axis" text-anchor="end">20</text><polyline points="54.0,49.8 84.1,49.5 114.2,52.1 144.3,52.9 174.3,52.6 204.4,52.7 234.5,50.2 264.6,45.9 294.7,43.0 324.8,44.1 354.9,49.5 385.0,53.4 415.0,55.9 445.1,60.8 475.2,66.5 505.3,72.7 535.4,76.6 565.5,77.9 595.6,76.1 625.7,73.1 655.7,68.7 685.8,61.9 715.9,57.6 746.0,52.5" fill="none" stroke="#2b6cb0" stroke-width="2" stroke-linejoin="round"/><polyline points="54.0,62.2 84.1,62.8 114.2,63.1 144.3,68.1 174.3,69.9 204.4,69.4 234.5,63.4 264.6,48.8 294.7,37.7 324.8,40.0 354.9,50.2 385.0,62.8 415.0,77.6 445.1,91.0 475.2,101.3 505.3,106.2 535.4,102.8 565.5,90.1 595.6,75.6 625.7,64.1 655.7,57.1 685.8,57.6 715.9,57.9 746.0,60.6" fill="none" stroke="#c05621" stroke-width="2" stroke-linejoin="round"/><text x="54.0" y="225" class="axis" text-anchor="middle">00</text><text x="114.2" y="225" class="axis" text-anchor="middle">02</text><text x="174.3" y="225" class="axis" text-anchor="middle">04</text><text x="234.5" y="225" class="axis" text-anchor="middle">06</text><text x="294.7" y="225" class="axis" text-anchor="middle">08</text><text x="354.9" y="225" class="axis" text-anchor="middle">10</text><text x="415.0" y="225" class="axis" text-anchor="middle">12</text><text x="475.2" y="225" class="axis" text-anchor="middle">14</text><text x="535.4" y="225" class="axis" text-anchor="middle">16</text><text x="595.6" y="225" class="axis" text-anchor="middle">18</text><text x="655.7" y="225" class="axis" text-anchor="middle">20</text><text x="715.9" y="225" class="axis" text-anchor="middle">22</text></svg>
-    <figcaption>Mean PM2.5 and nitrogen dioxide by local hour. The nitrogen dioxide peak at 08:00 is the traffic
-    signature; PM2.5 follows with a smaller amplitude because the regional background dominates.
-    Source: <code>mart_hour_of_day</code>.</figcaption>
+    <figcaption>PM2.5 and nitrogen dioxide by local hour. Nitrogen dioxide peaks at 08:00, which is traffic.
+    PM2.5 follows the same shape with less amplitude, because the regional background is doing most of the
+    work. From <code>mart_hour_of_day</code>.</figcaption>
   </figure>
   <figure><svg viewBox="0 0 760 250" role="img" class="chart"><line x1="54" y1="210.0" x2="746" y2="210.0" class="grid"/><text x="46" y="214.0" class="axis" text-anchor="end">0</text><line x1="54" y1="161.5" x2="746" y2="161.5" class="grid"/><text x="46" y="165.5" class="axis" text-anchor="end">25</text><line x1="54" y1="113.0" x2="746" y2="113.0" class="grid"/><text x="46" y="117.0" class="axis" text-anchor="end">50</text><line x1="54" y1="64.5" x2="746" y2="64.5" class="grid"/><text x="46" y="68.5" class="axis" text-anchor="end">75</text><line x1="54" y1="16.0" x2="746" y2="16.0" class="grid"/><text x="46" y="20.0" class="axis" text-anchor="end">100</text><polyline points="54.0,197.0 55.9,192.3 57.8,189.3 59.7,181.6 61.6,177.2 63.5,177.5 65.4,150.2 67.3,172.7 69.2,189.1 71.1,191.8 73.0,196.1 74.9,194.3 76.8,190.1 78.7,186.7 80.6,193.7 82.5,195.4 84.4,197.2 86.3,193.4 88.2,187.1 90.1,179.3 92.0,167.4 93.9,155.4 95.8,184.1 97.7,173.5 99.6,162.2 101.5,193.8 103.4,198.2 105.3,198.8 107.2,195.8 109.1,186.2 111.0,189.1 112.9,195.6 114.8,199.7 116.7,192.3 118.6,183.2 120.5,121.2 122.4,131.9 124.3,58.5 126.2,131.5 128.1,199.3 130.0,193.5 131.9,175.9 133.8,194.1 135.7,199.2 137.6,199.3 139.5,195.5 141.5,189.6 143.4,173.6 145.3,197.3 147.2,191.0 149.1,172.4 151.0,179.3 152.9,135.4 154.8,123.7 156.7,155.1 158.6,161.7 160.5,138.6 162.4,97.8 164.3,168.8 166.2,168.8 168.1,121.2 170.0,121.1 171.9,102.4 173.8,99.6 175.7,197.7 177.6,179.5 179.5,149.8 181.4,122.8 183.3,125.6 185.2,147.1 187.1,185.9 189.0,181.6 190.9,184.1 192.8,142.2 194.7,134.1 196.6,147.2 198.5,106.6 200.4,125.1 202.3,177.0 204.2,163.1 206.1,195.7 208.0,189.6 209.9,184.2 211.8,196.7 213.7,198.4 215.6,194.9 217.5,190.2 219.4,195.6 221.3,197.6 223.2,198.1 225.1,184.1 227.0,192.3 228.9,190.4 230.8,192.0 232.7,182.1 234.6,174.6 236.5,172.8 238.4,183.7 240.3,184.7 242.2,192.3 244.1,192.1 246.0,186.6 247.9,184.2 249.8,181.6 251.7,189.4 253.6,182.1 255.5,165.6 257.4,167.3 259.3,173.4 261.2,181.9 263.1,194.3 265.0,192.6 266.9,183.0 268.8,191.3 270.7,192.5 272.6,190.2 274.5,169.4 276.4,145.5 278.3,192.4 280.2,191.9 282.1,166.5 284.0,152.6 285.9,139.2 287.8,118.5 289.7,125.7 291.6,166.2 293.5,187.1 295.4,181.1 297.3,185.0 299.2,188.2 301.1,186.4 303.0,184.4 304.9,157.0 306.8,174.6 308.7,181.9 310.6,179.2 312.5,155.0 314.5,61.6 316.4,157.1 318.3,184.3 320.2,188.4 322.1,186.3 324.0,152.4 325.9,144.0 327.8,156.4 329.7,177.6 331.6,187.6 333.5,188.4 335.4,183.0 337.3,186.0 339.2,188.0 341.1,176.4 343.0,177.3 344.9,192.7 346.8,197.4 348.7,196.3 350.6,194.1 352.5,189.9 354.4,192.3 356.3,187.7 358.2,159.9 360.1,143.9 362.0,167.8 363.9,172.2 365.8,169.8 367.7,192.4 369.6,186.7 371.5,152.6 373.4,172.5 375.3,184.9 377.2,189.3 379.1,185.4 381.0,181.4 382.9,168.8 384.8,181.3 386.7,183.6 388.6,186.0 390.5,181.6 392.4,170.5 394.3,185.8 396.2,179.5 398.1,190.2 400.0,185.6 401.9,176.0 403.8,182.3 405.7,186.4 407.6,164.9 409.5,184.7 411.4,182.8 413.3,174.2 415.2,180.2 417.1,181.6 419.0,184.0 420.9,184.2 422.8,176.5 424.7,190.2 426.6,192.8 428.5,189.5 430.4,190.3 432.3,191.7 434.2,182.3 436.1,186.0 438.0,186.5 439.9,185.6 441.8,185.7 443.7,187.4 445.6,191.0 447.5,184.7 449.4,185.6 451.3,170.6 453.2,176.3 455.1,185.1 457.0,185.7 458.9,180.8 460.8,174.7 462.7,177.6 464.6,183.0 466.5,185.4 468.4,189.4 470.3,190.1 472.2,183.3 474.1,184.4 476.0,184.4 477.9,188.0 479.8,187.8 481.7,181.5 483.6,186.5 485.5,182.0 487.5,183.2 489.4,186.8 491.3,185.3 493.2,186.9 495.1,186.4 497.0,174.8 498.9,170.4 500.8,180.2 502.7,179.2 504.6,189.6 506.5,191.1 508.4,187.9 510.3,174.5 512.2,176.8 514.1,181.1 516.0,175.3 517.9,177.4 519.8,180.0 521.7,181.6 523.6,182.9 525.5,186.1 527.4,184.6 529.3,182.1 531.2,180.9 533.1,169.7 535.0,159.2 536.9,174.6 538.8,180.4 540.7,181.5 542.6,181.1 544.5,184.4 546.4,185.7 548.3,183.5 550.2,187.5 552.1,180.5 554.0,181.7 555.9,180.6 557.8,182.3 559.7,176.1 561.6,180.2 563.5,183.4 565.4,180.6 567.3,176.6 569.2,187.3 571.1,185.5 573.0,182.2 574.9,181.8 576.8,176.3 578.7,180.7 580.6,184.5 582.5,186.1 584.4,184.1 586.3,187.4 588.2,182.2 590.1,185.7 592.0,191.5 593.9,189.8 595.8,189.0 597.7,190.7 599.6,189.0 601.5,186.9 603.4,171.3 605.3,182.9 607.2,192.1 609.1,195.9 611.0,192.3 612.9,191.3 614.8,189.2 616.7,187.2 618.6,189.9 620.5,196.9 622.4,194.5 624.3,188.0 626.2,197.1 628.1,191.3 630.0,193.7 631.9,193.2 633.8,192.6 635.7,193.9 637.6,191.9 639.5,191.3 641.4,196.1 643.3,190.0 645.2,191.7 647.1,195.0 649.0,194.8 650.9,194.7 652.8,188.6 654.7,173.5 656.6,186.1 658.5,194.9 660.5,193.8 662.4,194.9 664.3,192.9 666.2,199.0 668.1,195.8 670.0,193.9 671.9,190.5 673.8,190.0 675.7,190.4 677.6,192.7 679.5,175.1 681.4,171.4 683.3,172.3 685.2,185.8 687.1,197.6 689.0,192.6 690.9,173.8 692.8,157.3 694.7,176.0 696.6,165.2 698.5,195.6 700.4,193.8 702.3,198.6 704.2,197.2 706.1,196.5 708.0,194.9 709.9,197.2 711.8,188.2 713.7,193.7 715.6,187.7 717.5,187.9 719.4,171.5 721.3,181.2 723.2,162.7 725.1,183.9 727.0,179.0 728.9,175.2 730.8,197.2 732.7,188.6 734.6,181.0 736.5,200.1 738.4,199.7 740.3,195.7 742.2,192.3 744.1,184.1 746.0,182.0" fill="none" stroke="#2b6cb0" stroke-width="1.4" stroke-linejoin="round"/><line x1="54" y1="180.9" x2="746" y2="180.9" class="threshold"/><text x="54.0" y="225" class="axis" text-anchor="middle">01 Dec</text><text x="111.0" y="225" class="axis" text-anchor="middle">31 Dec</text><text x="168.1" y="225" class="axis" text-anchor="middle">30 Jan</text><text x="225.1" y="225" class="axis" text-anchor="middle">01 Mar</text><text x="282.1" y="225" class="axis" text-anchor="middle">31 Mar</text><text x="339.2" y="225" class="axis" text-anchor="middle">30 Apr</text><text x="396.2" y="225" class="axis" text-anchor="middle">30 May</text><text x="453.2" y="225" class="axis" text-anchor="middle">29 Jun</text><text x="510.3" y="225" class="axis" text-anchor="middle">29 Jul</text><text x="567.3" y="225" class="axis" text-anchor="middle">28 Aug</text><text x="624.3" y="225" class="axis" text-anchor="middle">27 Sep</text><text x="681.4" y="225" class="axis" text-anchor="middle">27 Oct</text><text x="738.4" y="225" class="axis" text-anchor="middle">26 Nov</text></svg>
-    <figcaption>Daily mean PM2.5 across the window with the WHO 24-hour guideline marked. The spikes are dust
-    episodes; the floor between them stays close to the guideline. Source: <code>mart_daily_air_quality</code>.</figcaption>
+    <figcaption>Daily mean PM2.5 for the whole year, with the WHO 24-hour guideline drawn across it. The spikes
+    are dust episodes. The floor between them sits close to the line. From
+    <code>mart_daily_air_quality</code>.</figcaption>
   </figure>
 
-  <h2>Days by dust signal</h2>
+  <h2>Dust days against clean ones</h2>
   <table><thead><tr><th>Dust class</th><th>Days</th><th>Mean PM2.5</th><th>Mean PM10</th><th>Days over PM2.5 guideline</th></tr></thead>
   <tbody><tr><td>no dust signal</td><td>320</td><td>13.3</td><td>24.1</td><td>80</td></tr><tr><td>dust-influenced</td><td>14</td><td>18.1</td><td>47.6</td><td>9</td></tr><tr><td>dust event</td><td>31</td><td>38.3</td><td>124.9</td><td>31</td></tr></tbody></table>
 
-  <h2>Monthly summary</h2>
+  <h2>By month</h2>
   <table><thead><tr><th>Month</th><th>Days</th><th>Mean PM2.5</th><th>Mean PM10</th><th>Days over guideline</th><th>Days with dust</th><th>Dust hours</th></tr></thead>
   <tbody><tr><td>2025-12</td><td>31</td><td>12.9</td><td>28.9</td><td>9</td><td>5</td><td>44</td></tr><tr><td>2026-01</td><td>31</td><td>24.0</td><td>60.2</td><td>18</td><td>10</td><td>163</td></tr><tr><td>2026-02</td><td>28</td><td>23.3</td><td>67.8</td><td>14</td><td>13</td><td>215</td></tr><tr><td>2026-03</td><td>31</td><td>14.1</td><td>26.7</td><td>8</td><td>5</td><td>24</td></tr><tr><td>2026-04</td><td>30</td><td>22.3</td><td>49.1</td><td>15</td><td>6</td><td>83</td></tr><tr><td>2026-05</td><td>31</td><td>15.3</td><td>29.2</td><td>12</td><td>2</td><td>12</td></tr><tr><td>2026-06</td><td>30</td><td>13.7</td><td>23.0</td><td>7</td><td>0</td><td>0</td></tr><tr><td>2026-07</td><td>31</td><td>13.8</td><td>26.5</td><td>9</td><td>0</td><td>0</td></tr><tr><td>2026-08</td><td>31</td><td>15.2</td><td>27.2</td><td>13</td><td>0</td><td>0</td></tr><tr><td>2026-09</td><td>30</td><td>11.3</td><td>21.4</td><td>3</td><td>0</td><td>0</td></tr><tr><td>2026-10</td><td>31</td><td>10.2</td><td>20.1</td><td>4</td><td>2</td><td>9</td></tr><tr><td>2026-11</td><td>30</td><td>12.4</td><td>25.3</td><td>8</td><td>2</td><td>11</td></tr></tbody></table>
 
-  <h2>Longest dust episodes</h2>
+  <h2>The long episodes</h2>
   <table><thead><tr><th>#</th><th>First day</th><th>Hours</th><th>Peak dust</th><th>Peak PM10</th><th>Peak PM2.5</th><th>Wind</th><th>Mean wind km/h</th></tr></thead>
   <tbody><tr><td>16</td><td>2026-01-31</td><td>60</td><td>438</td><td>493</td><td>119</td><td>S</td><td>14.3</td></tr><tr><td>11</td><td>2026-01-22</td><td>46</td><td>231</td><td>271</td><td>80</td><td>SW</td><td>11.3</td></tr><tr><td>17</td><td>2026-02-05</td><td>45</td><td>130</td><td>169</td><td>80</td><td>W</td><td>10.2</td></tr><tr><td>22</td><td>2026-02-15</td><td>41</td><td>159</td><td>170</td><td>70</td><td>SE</td><td>11.9</td></tr><tr><td>20</td><td>2026-02-12</td><td>40</td><td>287</td><td>316</td><td>63</td><td>S</td><td>19.1</td></tr><tr><td>33</td><td>2026-04-03</td><td>40</td><td>241</td><td>332</td><td>76</td><td>S</td><td>11.3</td></tr><tr><td>13</td><td>2026-01-26</td><td>29</td><td>543</td><td>408</td><td>95</td><td>SW</td><td>16.1</td></tr><tr><td>4</td><td>2025-12-06</td><td>26</td><td>199</td><td>210</td><td>39</td><td>SW</td><td>17.2</td></tr><tr><td>34</td><td>2026-04-17</td><td>24</td><td>339</td><td>362</td><td>124</td><td>SW</td><td>20.4</td></tr><tr><td>15</td><td>2026-01-29</td><td>23</td><td>274</td><td>281</td><td>60</td><td>S</td><td>18.8</td></tr></tbody></table>
 
-  <h2>Worst days</h2>
+  <h2>The bad days</h2>
   <table><thead><tr><th>Day</th><th>Mean PM2.5</th><th>Mean PM10</th><th>Dust hours</th><th>Class</th></tr></thead>
   <tbody><tr><td>2026-01-07</td><td>78.1</td><td>100</td><td>0</td><td>no dust signal</td></tr><tr><td>2026-04-17</td><td>76.5</td><td>233</td><td>21</td><td>dust event</td></tr><tr><td>2026-01-27</td><td>57.8</td><td>213</td><td>24</td><td>dust event</td></tr><tr><td>2026-02-02</td><td>56.9</td><td>239</td><td>18</td><td>dust event</td></tr><tr><td>2026-02-01</td><td>55.5</td><td>152</td><td>24</td><td>dust event</td></tr></tbody></table>
 
-  <h2>Recommendation</h2>
-  <p>Run two advisory rules, not one. A dust trigger, fired when modelled dust passes 50 µg/m³ with a
-  south-west to west wind and a PM10-to-PM2.5 ratio above 3, covers the 31 dust-event days that average
-  38.3 µg/m³ and accounts for 40 of the 120 guideline
-  days. A fixed 07:00-09:00 window covers the routine commute peak, which needs no dust to exceed the guideline.
-  The first is a health advisory; the second is an exposure and traffic message, and the two should not share
-  wording.</p>
+  <h2>What I would do with it</h2>
+  <p>Two advisory rules, not one. The first fires on dust: dust past 50 µg/m³, a south-west to west
+  wind, and a PM10 to PM2.5 ratio above 3. That covers the 31 dust-event days, which average
+  38.3 µg/m³, and 40 of the 120 guideline days with it.
+  The second is a fixed 07:00-09:00 window, because the commute peak goes over the line without any dust at all.
+  The first one tells people to change their plans. The second tells them when to expect the worst of an
+  ordinary day. I would not write them in the same words.</p>
 
-  <div class="note-box"><strong>What this is not.</strong> These are CAMS model values for the grid cell containing
-  Alexandria, not readings from a monitoring station. They describe regional and mesoscale patterns and smooth
-  street-level peaks. The 50 µg/m³ dust threshold and the 15 µg/m³ guideline are analysis
-  choices recorded in <code>dbt_project.yml</code>. Nothing here is production monitoring.</div>
+  <div class="note-box">These are CAMS model values for the grid cell Alexandria sits in, not readings from a
+  monitoring station. They show regional patterns and they smooth out street level peaks. The 50 µg/m³
+  dust threshold is my choice; the 15 µg/m³ guideline is the WHO's. Both are recorded in
+  <code>dbt_project.yml</code>. This is not production monitoring and no station has been used to check it.</div>
 
-  <footer>Data: Open-Meteo air-quality and archive APIs (CC BY 4.0), derived from Copernicus CAMS and ERA5.
-  Latest extract 2026-12-19 19:22:34. Warehouse: DuckDB, modelled with dbt, tested on every build. Every figure on this
-  page is a query against <code>analytics.mart_*</code> in <code>data/warehouse/air_quality.duckdb</code>.</footer>
+  <footer>Data from the Open-Meteo air-quality and archive APIs (CC BY 4.0), which serve Copernicus CAMS and
+  ERA5. Latest extract 2026-12-19 19:22:34. The warehouse is DuckDB, the models are dbt, the tests run on every build.
+  Every figure above is a query against <code>analytics.mart_*</code> in
+  <code>data/warehouse/air_quality.duckdb</code>.</footer>
 </main>
 </body>
 </html>

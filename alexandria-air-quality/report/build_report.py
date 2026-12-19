@@ -260,9 +260,9 @@ def build_html(numbers: dict, generated_at: str) -> str:
 <body>
 <main>
   <h1>When does Alexandria's air need an advisory?</h1>
-  <p class="lede">One year of hourly modelled air quality and weather for Alexandria, Egypt, loaded into a
-  DuckDB warehouse, modelled with dbt and tested on every build. The question: which days and hours should a
-  public-health advisory target, and how much of the load is Saharan dust rather than local traffic?</p>
+  <p class="lede">A year of hourly air quality and weather for Alexandria, from a public API into a DuckDB
+  warehouse, modelled with dbt and tested on every build. I wanted to know which days and hours deserve a
+  public advisory, and how much of it is desert dust instead of the traffic.</p>
   <p class="meta">Window {first_day} to {last_day} (Africa/Cairo) &middot; {hours_n:,} hourly rows &middot;
   {days_n:,} local days &middot; report generated {generated_at} from the dbt marts</p>
 
@@ -277,67 +277,68 @@ def build_html(numbers: dict, generated_at: str) -> str:
       <div class="note">Longest {numbers["episodes"][0][2]} hours, from {numbers["episodes"][0][1]}</div></div>
   </div>
 
-  <h2>What the year shows</h2>
-  <p>Alexandria sits above the WHO annual guideline for fine particulate matter all year, not only in the dust
-  season. Every one of the {day_count} days averaged more than {PM25_ANNUAL} µg/m³, and {breach_days} cleared the
-  24-hour guideline of {PM25_GUIDELINE}. The daily cycle is smaller than the seasonal one: PM2.5 averages
-  {peak_hour[1]:.1f} µg/m³ at {peak_hour[0]:02d}:00 and {low_hour[1]:.1f} at {low_hour[0]:02d}:00, and the
-  07:00-09:00 window runs {100 * (morning / afternoon - 1):.0f}% above 15:00-17:00.</p>
-  <p>Dust explains the extreme days, not the baseline. The {int(dust[0])} hours with modelled dust of
-  {DUST_THRESHOLD} µg/m³ or more are {100 * dust[0] / hours_n:.1f}% of the year. {100 * dust[3] / max(dust[0], 1):.0f}%
-  of them arrive on south, south-west or west winds, although those three sectors are only
-  {100 * dust[4] / hours_n:.0f}% of all hours, and the PM10-to-PM2.5 ratio in dust hours is {dust[1]:.1f} against
-  {dust[2]:.1f} elsewhere. That is coarse desert dust rather than combustion. Days in a
-  dust event average {class_mean(classes, "dust event"):.1f} µg/m³, against
-  {class_mean(classes, "no dust signal"):.1f} on days with no dust signal, and dust days account for
-  {dust_breaches} of the {breach_days} guideline days.</p>
+  <h2>What the year says</h2>
+  <p>Alexandria is above the WHO annual guideline all year round, not only when the dust blows. All
+  {day_count} days averaged more than {PM25_ANNUAL} µg/m³ and {breach_days} of them went past the 24-hour
+  guideline of {PM25_GUIDELINE}. Within a day the swing is smaller than across the year. PM2.5 runs
+  {peak_hour[1]:.1f} µg/m³ at {peak_hour[0]:02d}:00 and {low_hour[1]:.1f} at {low_hour[0]:02d}:00, so the
+  07:00-09:00 window sits {100 * (morning / afternoon - 1):.0f}% above 15:00-17:00.</p>
+  <p>Dust explains the extreme days, not the baseline. The {int(dust[0])} hours with modelled dust at or above
+  {DUST_THRESHOLD} µg/m³ are {100 * dust[0] / hours_n:.1f}% of the year, and {100 * dust[3] / max(dust[0], 1):.0f}%
+  of them come in on south, south-west or west winds. Those three sectors are only {100 * dust[4] / hours_n:.0f}%
+  of all hours. The PM10 to PM2.5 ratio in dust hours is {dust[1]:.1f}, against {dust[2]:.1f} the rest of the
+  time, which is coarse desert material rather than combustion. A dust event day averages
+  {class_mean(classes, "dust event"):.1f} µg/m³; a day with no dust signal averages
+  {class_mean(classes, "no dust signal"):.1f}. Dust days are {dust_breaches} of the {breach_days} guideline days.</p>
 
   <figure>{month_chart}
-    <figcaption>Monthly mean PM2.5 (blue) and days above the 24-hour guideline (orange). January and February
-    carry the highest monthly means; June to October are the cleanest. Source: <code>mart_monthly_air_quality</code>.</figcaption>
+    <figcaption>Monthly mean PM2.5 in blue, days over the guideline in orange. January and February are the
+    heavy months. June to October are the clean ones. From <code>mart_monthly_air_quality</code>.</figcaption>
   </figure>
   <figure>{hour_chart}
-    <figcaption>Mean PM2.5 and nitrogen dioxide by local hour. The nitrogen dioxide peak at 08:00 is the traffic
-    signature; PM2.5 follows with a smaller amplitude because the regional background dominates.
-    Source: <code>mart_hour_of_day</code>.</figcaption>
+    <figcaption>PM2.5 and nitrogen dioxide by local hour. Nitrogen dioxide peaks at 08:00, which is traffic.
+    PM2.5 follows the same shape with less amplitude, because the regional background is doing most of the
+    work. From <code>mart_hour_of_day</code>.</figcaption>
   </figure>
   <figure>{daily_chart}
-    <figcaption>Daily mean PM2.5 across the window with the WHO 24-hour guideline marked. The spikes are dust
-    episodes; the floor between them stays close to the guideline. Source: <code>mart_daily_air_quality</code>.</figcaption>
+    <figcaption>Daily mean PM2.5 for the whole year, with the WHO 24-hour guideline drawn across it. The spikes
+    are dust episodes. The floor between them sits close to the line. From
+    <code>mart_daily_air_quality</code>.</figcaption>
   </figure>
 
-  <h2>Days by dust signal</h2>
+  <h2>Dust days against clean ones</h2>
   <table><thead><tr><th>Dust class</th><th>Days</th><th>Mean PM2.5</th><th>Mean PM10</th><th>Days over PM2.5 guideline</th></tr></thead>
   <tbody>{class_rows}</tbody></table>
 
-  <h2>Monthly summary</h2>
+  <h2>By month</h2>
   <table><thead><tr><th>Month</th><th>Days</th><th>Mean PM2.5</th><th>Mean PM10</th><th>Days over guideline</th><th>Days with dust</th><th>Dust hours</th></tr></thead>
   <tbody>{month_rows}</tbody></table>
 
-  <h2>Longest dust episodes</h2>
+  <h2>The long episodes</h2>
   <table><thead><tr><th>#</th><th>First day</th><th>Hours</th><th>Peak dust</th><th>Peak PM10</th><th>Peak PM2.5</th><th>Wind</th><th>Mean wind km/h</th></tr></thead>
   <tbody>{episode_rows}</tbody></table>
 
-  <h2>Worst days</h2>
+  <h2>The bad days</h2>
   <table><thead><tr><th>Day</th><th>Mean PM2.5</th><th>Mean PM10</th><th>Dust hours</th><th>Class</th></tr></thead>
   <tbody>{worst_rows}</tbody></table>
 
-  <h2>Recommendation</h2>
-  <p>Run two advisory rules, not one. A dust trigger, fired when modelled dust passes {DUST_THRESHOLD} µg/m³ with a
-  south-west to west wind and a PM10-to-PM2.5 ratio above 3, covers the {event_days} dust-event days that average
-  {class_mean(classes, "dust event"):.1f} µg/m³ and accounts for {dust_breaches} of the {breach_days} guideline
-  days. A fixed 07:00-09:00 window covers the routine commute peak, which needs no dust to exceed the guideline.
-  The first is a health advisory; the second is an exposure and traffic message, and the two should not share
-  wording.</p>
+  <h2>What I would do with it</h2>
+  <p>Two advisory rules, not one. The first fires on dust: dust past {DUST_THRESHOLD} µg/m³, a south-west to west
+  wind, and a PM10 to PM2.5 ratio above 3. That covers the {event_days} dust-event days, which average
+  {class_mean(classes, "dust event"):.1f} µg/m³, and {dust_breaches} of the {breach_days} guideline days with it.
+  The second is a fixed 07:00-09:00 window, because the commute peak goes over the line without any dust at all.
+  The first one tells people to change their plans. The second tells them when to expect the worst of an
+  ordinary day. I would not write them in the same words.</p>
 
-  <div class="note-box"><strong>What this is not.</strong> These are CAMS model values for the grid cell containing
-  Alexandria, not readings from a monitoring station. They describe regional and mesoscale patterns and smooth
-  street-level peaks. The {DUST_THRESHOLD} µg/m³ dust threshold and the {PM25_GUIDELINE} µg/m³ guideline are analysis
-  choices recorded in <code>dbt_project.yml</code>. Nothing here is production monitoring.</div>
+  <div class="note-box">These are CAMS model values for the grid cell Alexandria sits in, not readings from a
+  monitoring station. They show regional patterns and they smooth out street level peaks. The {DUST_THRESHOLD} µg/m³
+  dust threshold is my choice; the {PM25_GUIDELINE} µg/m³ guideline is the WHO's. Both are recorded in
+  <code>dbt_project.yml</code>. This is not production monitoring and no station has been used to check it.</div>
 
-  <footer>Data: Open-Meteo air-quality and archive APIs (CC BY 4.0), derived from Copernicus CAMS and ERA5.
-  Latest extract {ingest_at}. Warehouse: DuckDB, modelled with dbt, tested on every build. Every figure on this
-  page is a query against <code>analytics.mart_*</code> in <code>data/warehouse/air_quality.duckdb</code>.</footer>
+  <footer>Data from the Open-Meteo air-quality and archive APIs (CC BY 4.0), which serve Copernicus CAMS and
+  ERA5. Latest extract {ingest_at}. The warehouse is DuckDB, the models are dbt, the tests run on every build.
+  Every figure above is a query against <code>analytics.mart_*</code> in
+  <code>data/warehouse/air_quality.duckdb</code>.</footer>
 </main>
 </body>
 </html>
