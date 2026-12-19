@@ -9,3 +9,4 @@ alexandria-air-quality/transform/logs/
 **/__pycache__/
 .venv/
 alexandria-air-quality/transform/.user.yml
+/data/
