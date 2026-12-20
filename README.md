@@ -1,8 +1,4 @@
-# Ahmed Saeed | Power BI portfolio
-
-[![Air quality pipeline](https://github.com/AhmedSaeedSaber/power-bi-portfolio/actions/workflows/air-quality-pipeline.yml/badge.svg?branch=main)](https://github.com/AhmedSaeedSaber/power-bi-portfolio/actions/workflows/air-quality-pipeline.yml)
-
-The badge is the latest run of the pipeline's workflow on `main`.
+# Ahmed Saeed Saber | Power BI portfolio
 
 I build operational and commercial reporting, mostly so that somebody can decide what to look at next. Three of these projects take public data, model it in Power BI, check the measures in PostgreSQL and end with a recommendation. The fourth is a scheduled pipeline: a public API into a warehouse, dbt models with tests, and a report generated from the models.
 
@@ -35,3 +31,5 @@ If the refresh reports that it cannot find the files, set the DataFolder paramet
 3. Select a page tab to explore the report. Use **Save as** in Desktop if you need a single-file `.pbix` copy.
 
 The pipeline project is not a Power BI file. Run it with `python pipeline.py --all` from its folder; its README lists the dependencies and the output files.
+
+Licence: the code and documentation here are mine and reuse is welcome; data is synthetic or public and attributed in [LICENSE-NOTICE.md](LICENSE-NOTICE.md), with no employer or customer data anywhere.
