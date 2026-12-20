@@ -15,22 +15,22 @@ a captcha on your behalf. So the report itself is not built. The steps below are
 ## Build it
 
 1. Open lookerstudio.google.com and click **Create**, then **Report**. Authorise when it asks; that prompt is
-   the one I stopped at.
+ the one I stopped at.
 2. **Add data**, choose **Google Sheets**, pick the sheet above, and add the `daily` tab.
 3. On the first page, add:
-   - a **scorecard** with `pm2_5_mean_ugm3` aggregated as Average, titled "Annual mean PM2.5". It should read
-     15.65.
-   - a **scorecard** with `breaches_pm25_daily_guideline` as a Count of true, titled "Days over the guideline".
-     120.
-   - a **time series** with `local_date` as the dimension and `pm2_5_mean_ugm3` as the metric.
-   - a **bar chart** with `dust_class` as the dimension and `pm2_5_mean_ugm3` averaged as the metric.
+ - a **scorecard** with `pm2_5_mean_ugm3` aggregated as Average, titled "Annual mean PM2.5". It should read
+ 15.65.
+ - a **scorecard** with `breaches_pm25_daily_guideline` as a Count of true, titled "Days over the guideline".
+ 120.
+ - a **time series** with `local_date` as the dimension and `pm2_5_mean_ugm3` as the metric.
+ - a **bar chart** with `dust_class` as the dimension and `pm2_5_mean_ugm3` averaged as the metric.
 4. Second page, **Add data** again and pick the `hour_of_day` tab: a line chart with `local_hour` as the
-   dimension and `pm2_5_mean_ugm3` and `nitrogen_dioxide_mean_ugm3` as two metrics. That is the morning peak
-   at 08:00.
+ dimension and `pm2_5_mean_ugm3` and `nitrogen_dioxide_mean_ugm3` as two metrics. That is the morning peak
+ at 08:00.
 5. Third page, add the `monthly` tab: a column chart of `month` against `pm2_5_mean_ugm3`, and a table with
-   `month`, `days_over_pm25_guideline`, `dust_hours`.
+ `month`, `days_over_pm25_guideline`, `dust_hours`.
 6. **Share**, then **Manage access**, and set it to anyone with the link can view. Do the same on the sheet,
-   or viewers will hit a permission wall on the data source.
+ or viewers will hit a permission wall on the data source.
 
 ## The numbers it should reproduce
 
