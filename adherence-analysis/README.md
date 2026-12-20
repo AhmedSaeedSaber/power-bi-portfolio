@@ -2,7 +2,7 @@
 
 ## About this data
 
-The intervals are synthetic. They are modelled on the adherence reporting I build and maintain at work — scheduled versus actual status, paid and unpaid time, shrinkage and occupancy — with no employer data used or reproduced. It is here so the model and the measures can be read and tested without exposing a real operation.
+The intervals are synthetic. They are modelled on the adherence reporting I build and maintain at work: scheduled versus actual status, paid and unpaid time, shrinkage and occupancy. No employer data is used or reproduced. It is here so the model and the measures can be read and tested without exposing a real operation.
 
 Which teams, agents and half-hour intervals have the biggest gap between what was planned and what actually happened?
 
