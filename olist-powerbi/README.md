@@ -28,8 +28,8 @@ The item fact joins to product and seller directly. The order dimension carries 
 
 ```text
 dim_customer ─┐
-              ├─ dim_order ─ fact_sales ─ dim_product
-dim_date ─────┘                  └─────── dim_seller
+ ├─ dim_order ─ fact_sales ─ dim_product
+dim_date ─────┘ └─────── dim_seller
 ```
 
 ## Assumptions
