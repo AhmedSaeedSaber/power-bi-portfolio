@@ -1,5 +1,11 @@
 # Alexandria air quality pipeline
 
+[![Air quality pipeline](https://github.com/AhmedSaeedSaber/power-bi-portfolio/actions/workflows/air-quality-pipeline.yml/badge.svg?branch=main)](https://github.com/AhmedSaeedSaber/power-bi-portfolio/actions/workflows/air-quality-pipeline.yml)
+
+The badge above is the latest run of this workflow on `main`. The commit that the nightly job makes for the
+snapshot carries no check of its own, because a push made with the workflow token does not start another run.
+That is deliberate, and the badge is the honest place to look for the state of the pipeline.
+
 I built this to answer a question I could not answer from a dashboard: when does the air in Alexandria
 actually need someone to say something, and how much of the bad air is desert dust rather than traffic.
 
@@ -133,7 +139,9 @@ The nightly refresh job, the one that re-extracts 30 days and rebuilds a rolling
 It runs at 04:20 UTC and commits the refreshed extract back to `data/raw`, keeping the full-year base extract
 plus the newest rolling one, so the numbers can be rebuilt from the repository alone. The first fire after I
 added the cron line, on 20 December 2026, never appeared in the Actions list. The refresh run I can point at
-is the manual dispatch I triggered to prove the path works.
+is [Air quality pipeline #9](https://github.com/AhmedSaeedSaber/power-bi-portfolio/actions/runs/50588044165),
+a manual dispatch on 20 December 2026. It finished green in 1m 28s and committed the refreshed snapshot as
+`15cbd67`, which is the head of `main` and the reason the badge and the head commit tell different stories.
 
 I have not run this on Snowflake, BigQuery or Databricks. There is no orchestrator beyond a cron line. And
 nothing here has been compared with a physical monitoring station, which is the check that would tell me how

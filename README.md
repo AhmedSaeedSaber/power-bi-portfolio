@@ -1,5 +1,9 @@
 # Ahmed Saeed | Power BI portfolio
 
+[![Air quality pipeline](https://github.com/AhmedSaeedSaber/power-bi-portfolio/actions/workflows/air-quality-pipeline.yml/badge.svg?branch=main)](https://github.com/AhmedSaeedSaber/power-bi-portfolio/actions/workflows/air-quality-pipeline.yml)
+
+The badge is the latest run of the pipeline's workflow on `main`.
+
 I build operational and commercial reporting, mostly so that somebody can decide what to look at next. Three of these projects take public data, model it in Power BI, check the measures in PostgreSQL and end with a recommendation. The fourth is a scheduled pipeline: a public API into a warehouse, dbt models with tests, and a report generated from the models.
 
 I built all four on my own time. No employer data is in any of them.
