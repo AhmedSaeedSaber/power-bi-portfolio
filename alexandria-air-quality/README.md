@@ -21,7 +21,7 @@ account, no API key, no bill.
 
 *PM2.5 and nitrogen dioxide by local hour, and the daily PM2.5 series across the year.*
 
-[The report as PDF](docs/air-quality-report.pdf) · [Where the data comes from](data/README.md) · [How it is built and how to talk about it](docs/walkthrough.md)
+[The report as PDF](docs/air-quality-report.pdf) · [Where the data comes from](data/README.md)
 
 ## What the year looks like
 
