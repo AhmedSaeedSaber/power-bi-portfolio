@@ -73,20 +73,20 @@ Then four marts plus the hourly fact.
 
 ```text
 Open-Meteo API ──► data/raw/*.json.gz + manifest.json
-                          │
-                          ▼
-              DuckDB raw schema (idempotent load)
-                          │
-                          ▼
-   stg_air_quality_hourly ─┐
-   stg_weather_hourly ─────┴─► int_hourly_conditions ─► fct_hourly_air_quality
-                                                              │
-                        ┌─────────────────────────────────────┼──────────────────┐
-                        ▼                     ▼               ▼                  ▼
-             mart_daily_air_quality  mart_hour_of_day  mart_monthly  mart_dust_episodes
-                        │
-                        ▼
-              report/build_report.py ─► HTML, PDF, PNG
+ │
+ ▼
+ DuckDB raw schema (idempotent load)
+ │
+ ▼
+ stg_air_quality_hourly ─┐
+ stg_weather_hourly ─────┴─► int_hourly_conditions ─► fct_hourly_air_quality
+ │
+ ┌─────────────────────────────────────┼──────────────────┐
+ ▼ ▼ ▼ ▼
+ mart_daily_air_quality mart_hour_of_day mart_monthly mart_dust_episodes
+ │
+ ▼
+ report/build_report.py ─► HTML, PDF, PNG
 ```
 
 `report/build_report.py` reads the marts and writes an HTML page with inline SVG charts, a PDF and two PNG
@@ -155,10 +155,10 @@ threshold I chose by hand. DuckDB is a single file, which is right at 8,760 rows
 ## Running it
 
 ```bash
-python -m venv .venv && . .venv/bin/activate     # Python 3.10+
+python -m venv .venv && . .venv/bin/activate # Python 3.10+
 pip install -r requirements.txt
-python pipeline.py --all                          # snapshot build: load, dbt build, report, validate
-python pipeline.py --all --fetch                  # re-extract the last 30 days, then build a rolling year
+python pipeline.py --all # snapshot build: load, dbt build, report, validate
+python pipeline.py --all --fetch # re-extract the last 30 days, then build a rolling year
 ```
 
 `pipeline.py` stops at the first failing step. The warehouse lands in `data/warehouse/air_quality.duckdb`,
