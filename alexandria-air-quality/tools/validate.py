@@ -12,8 +12,9 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -21,8 +22,9 @@ import duckdb
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCAL = ZoneInfo("Africa/Cairo")
-WINDOW_START = datetime(2025, 12, 1, tzinfo=LOCAL).date()
-WINDOW_END = datetime(2026, 11, 30, tzinfo=LOCAL).date()
+# Same window the dbt models build, so a rolling refresh compares like with like.
+WINDOW_START = date.fromisoformat(os.environ.get("AQ_WINDOW_START", "2025-12-01"))
+WINDOW_END = date.fromisoformat(os.environ.get("AQ_WINDOW_END", "2026-11-30"))
 PM25_GUIDELINE = 15
 PM10_GUIDELINE = 45
 DUST_THRESHOLD = 50

@@ -54,7 +54,7 @@ def main() -> int:
         env=environment,
     )
     run([python, "report/build_report.py"])
-    run([python, "tools/validate.py"])
+    run([python, "tools/validate.py"], env=environment)
     print("pipeline complete", flush=True)
     return 0
 
