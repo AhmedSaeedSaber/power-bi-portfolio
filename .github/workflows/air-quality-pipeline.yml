@@ -71,6 +71,8 @@ jobs:
   refresh:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: alexandria-air-quality
@@ -88,6 +90,34 @@ jobs:
 
       - name: Re-extract the last 30 days and rebuild a rolling year
         run: python pipeline.py --all --fetch --window-days 30
+
+      - name: Commit the refreshed snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python - <<'PY'
+          import json, pathlib
+          raw = pathlib.Path('data/raw')
+          manifest = json.loads((raw / 'manifest.json').read_text())
+          base = [e for e in manifest['extracts'] if e['file'].endswith('2025-11-30_2026-11-30.json.gz')]
+          rolling = sorted(
+              (e for e in manifest['extracts'] if e not in base),
+              key=lambda e: e['fetched_at_utc'],
+          )
+          keep = base + rolling[-2:]
+          for entry in manifest['extracts']:
+              if entry not in keep:
+                  (raw / entry['file']).unlink(missing_ok=True)
+          manifest['extracts'] = keep
+          (raw / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+          PY
+          git add data/raw
+          if git diff --cached --quiet; then
+            echo "snapshot unchanged"
+          else
+            git commit -m "Refresh the air-quality snapshot from Open-Meteo"
+            git push
+          fi
 
       - name: Upload the refreshed report
         if: always()

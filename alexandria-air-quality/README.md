@@ -23,7 +23,9 @@ The extract covers 1 December 2025 to 30 November 2026: 8,760 hourly rows, 365 l
 model values for the grid cell Alexandria sits in, not readings from a station. The average PM2.5 over the
 year was 15.65 µg/m³, which is 3.1 times the WHO annual guideline of 5. Every single day averaged above
 that annual number, and 120 days (32.9%) went over the 24-hour guideline of 15. Hour by hour, 2,836 of the
-8,760 were over it.
+8,760 were over it. These figures come from the base extract committed on 19 December 2026. The nightly job
+adds a rolling 30-day overlap on top of it and keeps the most recent fetch for hours that repeat, so a
+rebuild after a few weeks of nightly runs can move the last decimal.
 
 Dust is what makes the bad days bad. I count an hour as dusty when the modelled dust is at or above
 50 µg/m³, and that happens for 561 hours across 41 episodes. The longest one ran 60 hours from 31 January
@@ -127,8 +129,11 @@ both PNGs rather than trusting that they were written.
 
 Both workflows passed with the project included: [Air quality pipeline #2](https://github.com/AhmedSaeedSaber/power-bi-portfolio/actions/runs/50530289948)
 and [Reconcile portfolio data #5](https://github.com/AhmedSaeedSaber/power-bi-portfolio/actions/runs/50530289985).
-The nightly refresh job, the one that re-extracts 30 days and rebuilds a rolling year, is skipped on push
-and has not run yet.
+The nightly refresh job, the one that re-extracts 30 days and rebuilds a rolling year, is skipped on push.
+It runs at 04:20 UTC and commits the refreshed extract back to `data/raw`, keeping the full-year base extract
+plus the newest rolling one, so the numbers can be rebuilt from the repository alone. The first fire after I
+added the cron line, on 20 December 2026, never appeared in the Actions list. The refresh run I can point at
+is the manual dispatch I triggered to prove the path works.
 
 I have not run this on Snowflake, BigQuery or Databricks. There is no orchestrator beyond a cron line. And
 nothing here has been compared with a physical monitoring station, which is the check that would tell me how
